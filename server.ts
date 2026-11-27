@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
+import fs from 'node:fs';
 import crypto from 'node:crypto';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
@@ -12,7 +13,7 @@ const app = express();
 const PORT = 3000;
 const HOST = '0.0.0.0';
 
-// Gemini AI client initialization
+// Gemini AI client initialization (server-side only)
 const geminiApiKey = process.env.GEMINI_API_KEY;
 let aiClient: GoogleGenAI | null = null;
 if (geminiApiKey) {
@@ -26,23 +27,27 @@ if (geminiApiKey) {
   });
 }
 
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 
-// Secret key for cryptographic session tokens (from env or secure runtime fallback)
-const SESSION_SECRET = process.env.SESSION_SECRET || 'hps-tools-secure-session-key-' + crypto.randomBytes(16).toString('hex');
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'HarshitAdmin2026!';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@hpstools.com';
+// Secret key for cryptographic session tokens (from env or secure runtime random)
+const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+const ENV_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ? process.env.ADMIN_PASSWORD.trim() : '';
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@hpstools.com').trim().toLowerCase();
 
-// SMTP Email Delivery Configuration
-const SMTP_HOST = process.env.SMTP_HOST;
-const SMTP_PORT = parseInt(process.env.SMTP_PORT || '587', 10);
+// Gmail / SMTP Email Delivery Configuration
 const SMTP_USER = process.env.SMTP_USER;
 const SMTP_PASS = process.env.SMTP_PASS;
-const SMTP_SECURE = process.env.SMTP_SECURE === 'true' || process.env.SMTP_PORT === '465';
-const SMTP_FROM = process.env.SMTP_FROM || 'HPS Tools Security <security@hpstools.com>';
+const SMTP_HOST =
+  process.env.SMTP_HOST ||
+  (SMTP_USER && SMTP_USER.toLowerCase().endsWith('@gmail.com') ? 'smtp.gmail.com' : undefined);
+const SMTP_PORT = parseInt(process.env.SMTP_PORT || '587', 10);
+const SMTP_SECURE = process.env.SMTP_SECURE === 'true' || SMTP_PORT === 465;
+const SMTP_FROM =
+  process.env.SMTP_FROM ||
+  (SMTP_USER ? `HPS Tools Security <${SMTP_USER}>` : 'HPS Tools Security <security@hpstools.com>');
 const isEmailConfigured = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
 
-let mailTransporter: nodemailer.Transporter | null = null;
+let mailTransporter: ReturnType<typeof nodemailer.createTransport> | null = null;
 if (isEmailConfigured) {
   try {
     mailTransporter = nodemailer.createTransport({
@@ -59,7 +64,7 @@ if (isEmailConfigured) {
   }
 }
 
-// In-memory data store for server-side verification and persistence
+// In-memory data store
 interface ServerUser {
   id: string;
   email: string;
@@ -97,8 +102,22 @@ interface ServerWorkItem {
   timestamp: string;
 }
 
+// Salted scrypt password hashing + constant-time verification
 function hashPassword(password: string): string {
-  return crypto.createHmac('sha256', SESSION_SECRET).update(password).digest('hex');
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `scrypt:${salt}:${derived}`;
+}
+
+function verifyPassword(password: string, storedHash: string): boolean {
+  if (!storedHash || !storedHash.startsWith('scrypt:')) return false;
+  const parts = storedHash.split(':');
+  if (parts.length !== 3) return false;
+  const [, salt, originalHex] = parts;
+  const derived = crypto.scryptSync(password, salt, 64);
+  const originalBuf = Buffer.from(originalHex, 'hex');
+  if (derived.length !== originalBuf.length) return false;
+  return crypto.timingSafeEqual(derived, originalBuf);
 }
 
 function createToken(userId: string, role: string): string {
@@ -115,9 +134,13 @@ function verifyToken(token: string): { userId: string; role: string } | null {
     const [userId, role, timestampStr, signature] = parts;
     const payload = `${userId}:${role}:${timestampStr}`;
     const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('hex');
-    if (signature !== expectedSig) return null;
 
-    // Check token age (7 days)
+    const sigBuf = Buffer.from(signature, 'utf8');
+    const expBuf = Buffer.from(expectedSig, 'utf8');
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+      return null;
+    }
+
     const timestamp = parseInt(timestampStr, 10);
     if (Date.now() - timestamp > 7 * 24 * 60 * 60 * 1000) return null;
 
@@ -127,21 +150,25 @@ function verifyToken(token: string): { userId: string; role: string } | null {
   }
 }
 
-// Initial Admin User
-const adminUser: ServerUser = {
-  id: 'usr-admin-1',
-  email: ADMIN_EMAIL,
-  name: 'Harshit',
-  passwordHash: hashPassword(ADMIN_PASSWORD),
-  role: 'admin',
-  createdAt: new Date().toISOString(),
-};
-
 const users: Map<string, ServerUser> = new Map();
-users.set(adminUser.email.toLowerCase(), adminUser);
+let adminConfigured = false;
+let configuredAdminEmail = ADMIN_EMAIL;
+
+// Initialize Admin from environment variable only (no hardcoded fallback password)
+if (ENV_ADMIN_PASSWORD) {
+  const adminUser: ServerUser = {
+    id: 'usr-admin-1',
+    email: ADMIN_EMAIL,
+    name: 'Harshit',
+    passwordHash: hashPassword(ENV_ADMIN_PASSWORD),
+    role: 'admin',
+    createdAt: new Date().toISOString(),
+  };
+  users.set(ADMIN_EMAIL, adminUser);
+  adminConfigured = true;
+}
 
 const resetTokens: Map<string, PasswordResetToken> = new Map();
-
 const feedbackList: ServerFeedback[] = [];
 const userWorkList: ServerWorkItem[] = [];
 
@@ -155,15 +182,16 @@ let siteConfig = {
   creatorHub: 'harshit.hub',
 };
 
-// Simple Sliding Window Rate Limiter
+// Sliding Window Rate Limiter
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 function rateLimiter(limit: number, windowMs: number) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const bucketKey = `${req.path}:${ip}`;
     const now = Date.now();
-    const entry = rateLimitMap.get(ip);
+    const entry = rateLimitMap.get(bucketKey);
     if (!entry || now > entry.resetTime) {
-      rateLimitMap.set(ip, { count: 1, resetTime: now + windowMs });
+      rateLimitMap.set(bucketKey, { count: 1, resetTime: now + windowMs });
       return next();
     }
     if (entry.count >= limit) {
@@ -213,9 +241,83 @@ function requireAdminRole(req: Request, res: Response, next: NextFunction): void
   next();
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function maskEmail(email: string): string {
+  const [local, domain] = email.split('@');
+  if (!domain) return '***';
+  if (local.length <= 2) return `${local[0]}***@${domain}`;
+  return `${local[0]}${'*'.repeat(local.length - 2)}${local[local.length - 1]}@${domain}`;
+}
+
 // --- API ROUTES ---
 
-// 1. Auth: Register (Always creates standard 'user' role; rate limited to 10 per minute)
+// 0. Admin Setup Status & One-Time Claim (only active when ADMIN_PASSWORD env var is unset)
+app.get('/api/admin/status', (_req: Request, res: Response) => {
+  res.json({
+    adminConfigured,
+    adminEmail: adminConfigured ? maskEmail(configuredAdminEmail) : ADMIN_EMAIL,
+  });
+});
+
+app.post('/api/admin/claim', rateLimiter(5, 60000), (req: Request, res: Response) => {
+  if (adminConfigured) {
+    res.status(403).json({ error: 'Administrator account is already configured. Please sign in.' });
+    return;
+  }
+
+  const { email, password, name } = req.body;
+  if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
+    res.status(400).json({ error: 'Administrator email and password are required.' });
+    return;
+  }
+
+  if (password.length < 8 || password.length > 128) {
+    res.status(400).json({ error: 'Administrator password must be between 8 and 128 characters.' });
+    return;
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+  if (!normalizedEmail.includes('@') || !normalizedEmail.includes('.')) {
+    res.status(400).json({ error: 'Please provide a valid email address.' });
+    return;
+  }
+
+  const cleanName = typeof name === 'string' && name.trim() ? name.trim().slice(0, 60) : 'Harshit';
+  const adminUser: ServerUser = {
+    id: 'usr-admin-1',
+    email: normalizedEmail,
+    name: cleanName,
+    passwordHash: hashPassword(password),
+    role: 'admin',
+    createdAt: new Date().toISOString(),
+  };
+
+  users.set(normalizedEmail, adminUser);
+  configuredAdminEmail = normalizedEmail;
+  adminConfigured = true;
+
+  const token = createToken(adminUser.id, adminUser.role);
+  res.status(201).json({
+    token,
+    user: {
+      id: adminUser.id,
+      email: adminUser.email,
+      name: adminUser.name,
+      role: adminUser.role,
+      joinedAt: adminUser.createdAt,
+    },
+  });
+});
+
+// 1. Auth: Register (Always creates standard 'user' role)
 app.post('/api/auth/register', rateLimiter(10, 60000), (req: Request, res: Response) => {
   const { email, name, password } = req.body;
   if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
@@ -223,24 +325,30 @@ app.post('/api/auth/register', rateLimiter(10, 60000), (req: Request, res: Respo
     return;
   }
 
-  if (password.length < 6) {
-    res.status(400).json({ error: 'Password must be at least 6 characters long.' });
+  const normalizedEmail = email.trim().toLowerCase();
+  if (!normalizedEmail.includes('@') || !normalizedEmail.includes('.')) {
+    res.status(400).json({ error: 'Please enter a valid email address.' });
     return;
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  if (password.length < 6 || password.length > 128) {
+    res.status(400).json({ error: 'Password must be between 6 and 128 characters long.' });
+    return;
+  }
+
   if (users.has(normalizedEmail)) {
     res.status(409).json({ error: 'An account with this email address already exists.' });
     return;
   }
 
-  const cleanName = typeof name === 'string' && name.trim() ? name.trim() : email.split('@')[0];
+  const cleanName =
+    typeof name === 'string' && name.trim() ? name.trim().slice(0, 80) : normalizedEmail.split('@')[0];
   const newUser: ServerUser = {
-    id: 'usr-' + Date.now().toString(36),
+    id: 'usr-' + Date.now().toString(36) + '-' + crypto.randomBytes(3).toString('hex'),
     email: normalizedEmail,
     name: cleanName,
     passwordHash: hashPassword(password),
-    role: 'user', // Standard user only!
+    role: 'user',
     createdAt: new Date().toISOString(),
   };
 
@@ -259,18 +367,23 @@ app.post('/api/auth/register', rateLimiter(10, 60000), (req: Request, res: Respo
   });
 });
 
-// 2. Auth: Login (Rate limited: 5 attempts per minute to mitigate brute-force attacks)
+// 2. Auth: Login (Rate limited: 5 attempts per minute)
 app.post('/api/auth/login', rateLimiter(5, 60000), (req: Request, res: Response) => {
   const { email, password } = req.body;
-  if (!email || !password) {
+  if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
     res.status(400).json({ error: 'Email and password are required.' });
+    return;
+  }
+
+  if (password.length > 128) {
+    res.status(401).json({ error: 'Invalid email or password.' });
     return;
   }
 
   const normalizedEmail = email.trim().toLowerCase();
   const user = users.get(normalizedEmail);
 
-  if (!user || user.passwordHash !== hashPassword(password)) {
+  if (!user || !verifyPassword(password, user.passwordHash)) {
     res.status(401).json({ error: 'Invalid email or password.' });
     return;
   }
@@ -288,15 +401,7 @@ app.post('/api/auth/login', rateLimiter(5, 60000), (req: Request, res: Response)
   });
 });
 
-// Helper to mask email for security (e.g. j***@example.com)
-function maskEmail(email: string): string {
-  const [local, domain] = email.split('@');
-  if (!domain) return '***';
-  if (local.length <= 2) return `${local[0]}***@${domain}`;
-  return `${local[0]}${'*'.repeat(local.length - 2)}${local[local.length - 1]}@${domain}`;
-}
-
-// 2a. Auth: Forgot Password (Rate limited: 5 requests per 15 minutes to prevent email abuse)
+// 2a. Auth: Forgot Password (Rate limited: 5 requests per 15 minutes; never leaks tokens in HTTP response)
 app.post('/api/auth/forgot-password', rateLimiter(5, 15 * 60000), async (req: Request, res: Response) => {
   const { email } = req.body;
   if (!email || typeof email !== 'string') {
@@ -307,17 +412,12 @@ app.post('/api/auth/forgot-password', rateLimiter(5, 15 * 60000), async (req: Re
   const normalizedEmail = email.trim().toLowerCase();
   const existingUser = users.get(normalizedEmail);
 
-  let resetUrl: string | undefined;
-  let testToken: string | undefined;
+  let emailDelivered = false;
 
   if (existingUser) {
-    // Generate high-entropy, cryptographically secure 64-char single-use token
     const token = crypto.randomBytes(32).toString('hex');
-    testToken = token;
-    // Expiration: 1 hour (3600,000 ms)
     const expiresAt = Date.now() + 60 * 60 * 1000;
 
-    // Invalidate any older tokens for this user email
     for (const [key, val] of resetTokens.entries()) {
       if (val.email === normalizedEmail) {
         resetTokens.delete(key);
@@ -334,10 +434,11 @@ app.post('/api/auth/forgot-password', rateLimiter(5, 15 * 60000), async (req: Re
 
     const host = req.get('host') || 'localhost:3000';
     const protocol = req.protocol === 'https' || req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
-    resetUrl = `${protocol}://${host}/reset-password?token=${token}`;
+    const resetUrl = `${protocol}://${host}/reset-password?token=${token}`;
 
     if (mailTransporter && isEmailConfigured) {
       try {
+        const safeName = escapeHtml(existingUser.name);
         await mailTransporter.sendMail({
           from: SMTP_FROM,
           to: normalizedEmail,
@@ -346,35 +447,37 @@ app.post('/api/auth/forgot-password', rateLimiter(5, 15 * 60000), async (req: Re
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 540px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
               <h2 style="color: #0f172a; margin-top: 0;">Reset Your Password</h2>
-              <p style="color: #475569; font-size: 14px; line-height: 1.5;">Hello <strong>${existingUser.name}</strong>,</p>
+              <p style="color: #475569; font-size: 14px; line-height: 1.5;">Hello <strong>${safeName}</strong>,</p>
               <p style="color: #475569; font-size: 14px; line-height: 1.5;">A password reset request was made for your HPS Tools account. Click the button below to set a new password:</p>
               <div style="margin: 24px 0;">
                 <a href="${resetUrl}" style="background-color: #2563eb; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block;">Reset Password</a>
               </div>
               <p style="color: #64748b; font-size: 12px; line-height: 1.4;">This link will expire in <strong>1 hour</strong> and can only be used once.</p>
-              <p style="color: #94a3b8; font-size: 11px; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 12px;">If you did not request a password reset, you can safely ignore this email. Your password will remain unchanged.</p>
+              <p style="color: #94a3b8; font-size: 11px; margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 12px;">If you did not request a password reset, you can safely ignore this email.</p>
             </div>
           `,
         });
+        emailDelivered = true;
         console.log(`[HPS Security] Password reset email dispatched to ${normalizedEmail}`);
       } catch (sendErr) {
         console.error('[HPS Security] Failed to deliver password reset email via SMTP:', sendErr);
       }
     } else {
-      console.log(`[HPS Security - SMTP Not Configured] Password reset link for ${normalizedEmail}: ${resetUrl}`);
+      console.log(`[HPS Security] SMTP not configured; password reset link not emailed for ${maskEmail(normalizedEmail)}.`);
     }
   }
 
-  // Consistent generic response to prevent account enumeration
+  // Generic enumeration-safe response; reset tokens are never exposed over HTTP
   res.status(200).json({
     success: true,
-    message: 'If an account is associated with this email address, a password reset link has been sent.',
+    message: isEmailConfigured
+      ? 'If an account is associated with this email address, a password reset link has been sent.'
+      : 'Password reset emails cannot be sent yet because server email delivery (Gmail SMTP) is not configured.',
     emailConfigured: isEmailConfigured,
+    emailDelivered,
     diagnostic: !isEmailConfigured
-      ? 'SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASS) are not configured in environment variables. In development/testing, you can use the test reset link or inspect the server logs.'
+      ? 'To send real password reset emails, configure SMTP_HOST (smtp.gmail.com), SMTP_PORT (587), SMTP_USER (your Gmail address), and SMTP_PASS (your Gmail App Password) in server environment variables.'
       : undefined,
-    resetUrl: (!isEmailConfigured && process.env.NODE_ENV !== 'production' && resetUrl) ? resetUrl : undefined,
-    testToken: (!isEmailConfigured && process.env.NODE_ENV !== 'production' && testToken) ? testToken : undefined,
   });
 });
 
@@ -423,8 +526,8 @@ app.post('/api/auth/reset-password', rateLimiter(5, 15 * 60000), (req: Request, 
     return;
   }
 
-  if (newPassword.length < 6) {
-    res.status(400).json({ error: 'New password must be at least 6 characters long.' });
+  if (newPassword.length < 6 || newPassword.length > 128) {
+    res.status(400).json({ error: 'New password must be between 6 and 128 characters long.' });
     return;
   }
 
@@ -434,14 +537,9 @@ app.post('/api/auth/reset-password', rateLimiter(5, 15 * 60000), (req: Request, 
     return;
   }
 
-  // Update password hash
   user.passwordHash = hashPassword(newPassword);
-
-  // Single-use: Mark token as consumed and delete
   record.used = true;
   resetTokens.delete(token.trim());
-
-  console.log(`[HPS Security] Password successfully reset for account ${record.email}`);
 
   res.json({
     success: true,
@@ -476,8 +574,8 @@ app.get('/api/auth/me', authenticateUser, (req: Request, res: Response) => {
   });
 });
 
-// 4. Public Feedback: Submit genuine feedback
-app.post('/api/feedback', (req: Request, res: Response) => {
+// 4. Public Feedback: Submit genuine feedback (rate limited)
+app.post('/api/feedback', rateLimiter(10, 60000), (req: Request, res: Response) => {
   const { userName, userEmail, rating, category, comment } = req.body;
   if (!comment || typeof comment !== 'string' || comment.trim().length === 0) {
     res.status(400).json({ error: 'Comment is required.' });
@@ -491,12 +589,12 @@ app.post('/api/feedback', (req: Request, res: Response) => {
   }
 
   const newFeedback: ServerFeedback = {
-    id: 'fb-' + Date.now().toString(36),
-    userName: typeof userName === 'string' && userName.trim() ? userName.trim() : 'Anonymous Visitor',
-    userEmail: typeof userEmail === 'string' && userEmail.trim() ? userEmail.trim() : 'Not provided',
+    id: 'fb-' + Date.now().toString(36) + '-' + crypto.randomBytes(2).toString('hex'),
+    userName: typeof userName === 'string' && userName.trim() ? userName.trim().slice(0, 80) : 'Anonymous Visitor',
+    userEmail: typeof userEmail === 'string' && userEmail.trim() ? userEmail.trim().slice(0, 120) : 'Not provided',
     rating: Math.round(numRating),
-    category: typeof category === 'string' ? category : 'General',
-    comment: comment.trim(),
+    category: typeof category === 'string' ? category.slice(0, 50) : 'General',
+    comment: comment.trim().slice(0, 2000),
     timestamp: new Date().toISOString(),
     status: 'new',
   };
@@ -550,10 +648,10 @@ app.get('/api/site-config', (_req: Request, res: Response) => {
 app.post('/api/admin/site-config', requireAdminRole, (req: Request, res: Response) => {
   const { announcementEnabled, announcementText, brandTagline, creatorName, creatorHub } = req.body;
   if (typeof announcementEnabled === 'boolean') siteConfig.announcementEnabled = announcementEnabled;
-  if (typeof announcementText === 'string') siteConfig.announcementText = announcementText.trim();
-  if (typeof brandTagline === 'string') siteConfig.brandTagline = brandTagline.trim();
-  if (typeof creatorName === 'string') siteConfig.creatorName = creatorName.trim();
-  if (typeof creatorHub === 'string') siteConfig.creatorHub = creatorHub.trim();
+  if (typeof announcementText === 'string') siteConfig.announcementText = announcementText.trim().slice(0, 300);
+  if (typeof brandTagline === 'string') siteConfig.brandTagline = brandTagline.trim().slice(0, 120);
+  if (typeof creatorName === 'string') siteConfig.creatorName = creatorName.trim().slice(0, 80);
+  if (typeof creatorHub === 'string') siteConfig.creatorHub = creatorHub.trim().slice(0, 80);
 
   res.json({ success: true, siteConfig });
 });
@@ -568,7 +666,7 @@ app.get('/api/user/work', authenticateUser, (req: Request, res: Response) => {
 app.post('/api/user/work', authenticateUser, (req: Request, res: Response) => {
   const userId = (req as any).user.userId;
   const { type, title, content } = req.body;
-  if (!title) {
+  if (!title || typeof title !== 'string') {
     res.status(400).json({ error: 'Title is required' });
     return;
   }
@@ -576,9 +674,9 @@ app.post('/api/user/work', authenticateUser, (req: Request, res: Response) => {
   const newItem: ServerWorkItem = {
     id: 'work-' + Date.now().toString(36),
     userId,
-    type: type || 'note',
-    title: title.trim(),
-    content: content || '',
+    type: typeof type === 'string' ? type.slice(0, 40) : 'note',
+    title: title.trim().slice(0, 120),
+    content: typeof content === 'string' ? content.slice(0, 10000) : '',
     timestamp: new Date().toISOString(),
   };
 
@@ -596,15 +694,23 @@ app.delete('/api/user/work/:id', authenticateUser, (req: Request, res: Response)
   res.json({ success: true });
 });
 
-// 11. Project Folder Download Endpoints (Restricted to authenticated Administrators only)
+// 11. Public source archives removed; check non-public path only if admin explicitly provides one
 app.get('/api/download/project-zip', requireAdminRole, (_req: Request, res: Response) => {
-  const filePath = path.resolve('public/hps-tools-project.zip');
-  res.download(filePath, 'hps-tools-project.zip');
+  const privateZip = path.resolve('.private/hps-tools-project.zip');
+  if (!fs.existsSync(privateZip)) {
+    res.status(404).json({ error: 'Public source archive distribution is disabled. Access source via GitHub or AI Studio.' });
+    return;
+  }
+  res.download(privateZip, 'hps-tools-project.zip');
 });
 
 app.get('/api/download/project-tar', requireAdminRole, (_req: Request, res: Response) => {
-  const filePath = path.resolve('public/hps-tools-project.tar.gz');
-  res.download(filePath, 'hps-tools-project.tar.gz');
+  const privateTar = path.resolve('.private/hps-tools-project.tar.gz');
+  if (!fs.existsSync(privateTar)) {
+    res.status(404).json({ error: 'Public source archive distribution is disabled. Access source via GitHub or AI Studio.' });
+    return;
+  }
+  res.download(privateTar, 'hps-tools-project.tar.gz');
 });
 
 // Helper for intelligent intent recognition when offline or API key is not ready
@@ -612,110 +718,92 @@ function generateSmartFallbackReply(userMsg: string): string {
   const lower = userMsg.toLowerCase().trim();
 
   if (lower.includes('background') || lower.includes('bg color') || lower.includes('remove background') || lower.includes('change background')) {
-    return `### 🎨 Image Background Colour Changer\nI can help you change or replace the background color of any photo while preserving the subject!\n- **Presets & Custom Color:** Pick from professional studio presets (White, Slate, Navy, Mint, Crimson, Sky Blue, Transparent) or use the custom color wheel.\n- **Precision Controls:** Adjust color tolerance and edge feathering for smooth hair and shoulder lines.\n- **Formats:** Download high-resolution results in JPG or PNG format.\n- Open the **Image Background Colour Changer** (/tools/image-background-changer) to begin!`;
+    return `### 🎨 Image Background Colour Changer\nI can help you change or replace the background color of any photo while preserving the subject!\n- **Presets & Custom Color:** Pick from studio presets (White, Slate, Navy, Mint, Crimson, Sky Blue, Transparent) or use the custom color picker.\n- **Precision Controls:** Adjust color tolerance and edge feathering for clean edges.\n- **Formats:** Download results in JPG or PNG format.\n- Open the **Image Background Colour Changer** (/tools/image-background-changer) to begin!`;
   }
 
   if (lower.includes('pdf to image') || lower.includes('pdf to png') || lower.includes('pdf to jpg') || (lower.includes('convert') && lower.includes('pdf'))) {
     return `### 📄 Convert PDF to Image\nI can help you convert your PDF documents into high-resolution PNG or JPG images!
-- **How to do it directly:** You can drop or attach your PDF file right here in this assistant, or open the **PDF to Image Tool** (/tools/pdf-to-image).
-- **Quality:** Renders crisp, print-ready pages at 300 DPI without uploading to any remote servers.
-- **Privacy:** 100% processed in your browser.`;
+- **How to do it directly:** Attach your PDF file right here in this assistant, or open the **PDF to Image Tool** (/tools/pdf-to-image).
+- **Quality:** Renders every page using Mozilla pdfjs-dist locally in your browser.
+- **Privacy:** 100% processed inside your browser.`;
   }
 
   if (lower.includes('jpg to png') || lower.includes('png to jpg') || (lower.includes('convert') && lower.includes('image'))) {
     return `### 🖼️ Image Format Converter\nI can transcode images instantly:
-- **JPG to PNG:** Preserves highest visual detail and creates lossless PNG output.
-- **PNG to JPG:** Replaces transparency with crisp white background and optimizes compression.
-- You can attach your image right here or open **JPG to PNG** (/tools/jpg-to-png).`;
+- **JPG to PNG:** Preserves visual detail and produces lossless PNG output.
+- **PNG to JPG:** Applies clean white background fill and adjustable JPEG compression.
+- Attach your image right here or open **JPG to PNG** (/tools/jpg-to-png).`;
   }
 
   if (lower.includes('passport') || lower.includes('photo')) {
-    return `### 📷 Passport Photo Maker\nCreate biometric passport photos that meet official global standards:
-- **Dimensions:** Standard 2×2 inches (51×51 mm) or 35×45 mm at 300 DPI (600×600 px).
-- **Features:** Live circular guideline, head-to-chin proportion ruler, background fill, and multi-photo printable grid.
+    return `### 📷 Passport Photo Maker\nCreate compliant passport photos right in your browser:
+- **Dimensions:** Standard 2×2 inches (51×51 mm), 35×45 mm, and printable sheet grids.
+- **Features:** Live zoom, pan, alignment guide, and solid background options.
 - Launch the **Passport Photo Maker** (/tools/passport-photo-maker) to begin!`;
   }
 
   if (lower.includes('loan') || lower.includes('emi') || lower.includes('mortgage') || lower.includes('interest')) {
     return `### 📊 Loan & EMI Calculator\nPlan your loan repayments accurately:
-- Calculates exact Monthly EMI, Total Interest Payable, and Total Repayment amount.
-- Provides a full year-by-year amortization breakdown.
-- Open the **Loan Calculator** (/tools/loan-calculator) to test loan amounts and interest rates.`;
+- Calculates Monthly EMI, Total Interest Payable, and Total Repayment amount.
+- Provides a full amortization breakdown.
+- Open the **Loan Calculator** (/tools/loan-calculator) to calculate your loan.`;
   }
 
   if (lower.includes('age') || lower.includes('dob') || lower.includes('birthday') || lower.includes('born')) {
-    return `### 🎂 Date of Birth Calculator\nCalculate precise age down to the day:
-- Computes exact years, months, weeks, days, and hours lived.
-- Shows total days until your next birthday and day of the week you were born.
+    return `### 🎂 Date of Birth Calculator\nCalculate exact age down to the day:
+- Computes exact years, months, weeks, days, and next birthday countdown.
 - Open the **Date of Birth Calculator** (/tools/dob-calculator) to check.`;
   }
 
   if (lower.includes('password') || lower.includes('generate')) {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()_+';
     let pwd = '';
+    const randBytes = crypto.randomBytes(16);
     for (let i = 0; i < 16; i++) {
-      pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+      pwd += chars.charAt(randBytes[i] % chars.length);
     }
-    return `### 🔑 Secure Password Generator\nHere is a freshly generated 16-character high-entropy password for you:\n\`${pwd}\`\n\nNeed more custom options (symbols, length, pronounceable)? Open the **Password Generator** (/tools/password-generator).`;
+    return `### 🔑 Secure Password Generator\nHere is a freshly generated 16-character password:\n\`${pwd}\`\n\nFor custom rules (length, symbols, pronounceable), open the **Password Generator** (/tools/password-generator).`;
   }
 
   if (lower.includes('word') || lower.includes('count') || lower.includes('character')) {
     return `### 📝 Live Word & Character Counter\nAnalyze any text instantly:
-- Live word count, character count (with/without spaces), sentence count, and reading time estimate.
-- Open the **Word Counter** (/tools/word-counter) or paste your text here to analyze.`;
+- Live word count, character count, sentence count, and reading time estimate.
+- Open the **Word Counter** (/tools/word-counter) to analyze your text.`;
   }
 
   if (lower.includes('resize') || lower.includes('dimension') || lower.includes('scale')) {
-    return `### 📐 Image Resizer\nResize your images with pixel-perfect accuracy:
-- Set custom width and height, lock aspect ratio, or scale by percentage (25%, 50%, 75%).
-- Instant client-side download without watermarks.
+    return `### 📐 Image Resizer\nResize your images cleanly:
+- Custom width and height, aspect ratio lock, and format export.
 - Open the **Image Resizer** (/tools/image-resizer) to resize your pictures.`;
   }
 
   return `### 👋 Welcome to HPS AI Assistant!
-I am your intelligent utility assistant created by **Harshit** (\`harshit.hub\`) for **HPS Tools**.
+I am your utility assistant for **HPS Tools** (*Simple Tools. One Place.*).
 
-How can I fulfill your work today?
-- **Convert PDF to Image:** Convert PDF files to high-resolution PNG/JPG.
-- **Format Transcoding:** Convert JPG to PNG, PNG to JPG, Word to PDF, Image to PDF.
-- **Passport Photo Maker:** Crop compliant biometric photos for passports and visas.
-- **Image Resizer:** Resize and optimize pictures.
-- **Calculators:** Compute Loans, Mortgage EMI, Exact Age & DOB, or scientific math.
-- **Productivity:** Generate secure passwords and analyze word counts.
+How can I help today?
+- **Convert PDF / Word / PowerPoint / Images** across our dedicated converters
+- **Image Background Colour Changer** & **Passport Photo Maker**
+- **Calculators:** Loan EMI, Date of Birth, Scientific Math, Unit Converter, Word Counter, and Password Generator
 
-Ask me anything or attach a file to get started!`;
+Ask a question or attach a file to convert it directly!`;
 }
 
 // 12. AI Assistant Chat Endpoint
-app.post('/api/ai/chat', async (req: Request, res: Response) => {
+app.post('/api/ai/chat', rateLimiter(20, 60000), async (req: Request, res: Response) => {
   const { message, history } = req.body;
   if (!message || typeof message !== 'string') {
     res.status(400).json({ error: 'Message is required.' });
     return;
   }
 
-  const systemInstruction = `You are HPS AI Assistant, the intelligent utility assistant for HPS Tools (Simple Tools. One Place.), created by Harshit (harshit.hub).
-Your purpose is to directly assist users and fulfill their everyday tasks and tools work.
-Available tools and features in HPS Tools:
-- PDF to Image (/tools/pdf-to-image): Convert PDF documents to high-resolution images
-- Image to PDF (/tools/image-to-pdf): Convert photos and graphics into a compiled PDF
-- Passport Photo Maker (/tools/passport-photo-maker): Generate compliant 2x2 inch biometric passport photos
-- Image Resizer (/tools/image-resizer): Resize dimensions, crop, scale image pixels
-- JPG to PNG (/tools/jpg-to-png) & PNG to JPG (/tools/png-to-jpg): Fast image format transcoding
-- Smart Calculator (/tools/calculator): Math evaluations, trigonometry, algebra
-- Loan Calculator (/tools/loan-calculator): Compute monthly EMI, interest, amortization
-- DOB Calculator (/tools/dob-calculator): Compute exact age, birth milestone, next birthday
-- Unit Converter (/tools/unit-converter): Length, temperature, area, volume, mass, speed
-- Word Counter (/tools/word-counter): Word, character, reading time, sentence analysis
-- Password Generator (/tools/password-generator): Cryptographically secure random passwords
-- Image Background Colour Changer (/tools/image-background-changer): Change photo backgrounds with color presets and custom picker while preserving subjects
-- Convert All (/tools/convert-all): Universal conversion hub (Word, PowerPoint, PDF, Images)
+  const systemInstruction = `You are HPS AI Assistant, the utility assistant for HPS Tools (Simple Tools. One Place.), created by Harshit (harshit.hub).
+Your purpose is to assist users and help them use all 22 tools:
+- PDF to Image (/tools/pdf-to-image), Image to PDF (/tools/image-to-pdf), PDF to Word (/tools/pdf-to-word), Word to PDF (/tools/word-to-pdf), Word to Image (/tools/word-to-image), Image to Word (/tools/image-to-word), PDF to PowerPoint (/tools/pdf-to-powerpoint), PowerPoint to PDF (/tools/powerpoint-to-pdf), PowerPoint to Image (/tools/powerpoint-to-image), Image to PowerPoint (/tools/image-to-powerpoint), JPG to PNG (/tools/jpg-to-png), PNG to JPG (/tools/png-to-jpg)
+- Passport Photo Maker (/tools/passport-photo-maker), Image Resizer (/tools/image-resizer), Image Background Colour Changer (/tools/image-background-changer)
+- Smart Calculator (/tools/calculator), Loan Calculator (/tools/loan-calculator), DOB Calculator (/tools/dob-calculator), Unit Converter (/tools/unit-converter), Word Counter (/tools/word-counter), Password Generator (/tools/password-generator)
+- Convert All Center (/tools/convert-all)
 
-Guidelines:
-1. Always be concise, polite, helpful, and directly actionable.
-2. If the user asks to convert files (like PDF to image, JPG to PNG, or resize), give clear instructions and recommend clicking the action button or uploading the file into the assistant.
-3. If the user asks for a calculation or conversion (e.g. loan math, unit conversion, age calculation, word count, password), perform the calculation directly and provide the exact answer!
-4. Keep answers clean with markdown formatting.`;
+Keep answers concise, clear, and accurate.`;
 
   if (aiClient) {
     try {
@@ -732,12 +820,11 @@ Guidelines:
       }
       contents.push({
         role: 'user',
-        parts: [{ text: message }],
+        parts: [{ text: message.slice(0, 2000) }],
       });
 
-      // Race with a 3.5s timeout for high-speed responsiveness
       const geminiPromise = aiClient.models.generateContent({
-        model: 'gemini-3.8-flash',
+        model: 'gemini-3-flash-preview',
         contents,
         config: {
           systemInstruction,
@@ -749,7 +836,6 @@ Guidelines:
       );
 
       const response: any = await Promise.race([geminiPromise, timeoutPromise]);
-
       const replyText = response.text || 'I am ready to help you with HPS Tools!';
       res.json({ reply: replyText });
       return;
@@ -761,7 +847,6 @@ Guidelines:
   const reply = generateSmartFallbackReply(message);
   res.json({ reply });
 });
-
 
 // --- VITE MIDDLEWARE OR STATIC PRODUCTION ---
 async function startServer() {

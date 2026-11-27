@@ -1,6 +1,6 @@
 # HPS Tools — Project Structure & Architecture Guide
 
-Welcome to the technical architecture documentation for **HPS Tools** ("Simple Tools. One Place."). This document explains how the entire project is organized, allowing you to easily navigate, control, and extend the codebase.
+Welcome to the technical architecture documentation for **HPS Tools** (`Simple Tools. One Place.`, built by Harshit / `harshit.hub`). This document explains how the codebase is organized across the frontend workspace, client-side utility engines, backend API server, Netlify serverless functions, and automated test suites.
 
 ---
 
@@ -9,112 +9,116 @@ Welcome to the technical architecture documentation for **HPS Tools** ("Simple T
 ```text
 /
 ├── public/                       # Static public assets served as-is (icons, manifests, redirects)
-│   ├── _redirects                # Netlify SPA redirect rules (/* /index.html 200)
+│   ├── _redirects                # Netlify API proxy + SPA fallback rules (/api/* + /*)
 │   ├── favicon.svg               # HPS browser favicon
 │   └── manifest.json             # Progressive Web App (PWA) manifest
 │
-├── Documentation/                # Developer & administrator documentation
-│   ├── PROJECT_STRUCTURE.md      # Complete architectural layout and code organization (this file)
-│   ├── SETUP_GUIDE.md            # Local installation, dev environment, and npm scripts
-│   ├── TOOL_GUIDE.md             # In-depth guide to all 21 tools and how to add new ones
-│   └── DEPLOYMENT_GUIDE.md       # Zero-cost production deployment (Netlify, Vercel, GitHub Pages)
+├── netlify/
+│   └── functions/
+│       └── api.ts                # Serverless Netlify Functions API handler (/api/* auth, reset, feedback, admin, ai)
+│
+├── Documentation/                # Technical documentation, audit reports & 24-chapter PDF report
+│   ├── PROJECT_STRUCTURE.md      # Architectural layout and code organization (this file)
+│   ├── SETUP_GUIDE.md            # Local setup, environment variables, and test scripts
+│   ├── TOOL_GUIDE.md             # Catalog of all 22 tools and how to add new utilities
+│   ├── DEPLOYMENT_GUIDE.md       # Netlify, Vercel, GitHub Pages, Cloudflare & Node deployment
+│   ├── TESTING_REPORT.md         # Multi-viewport & end-to-end tool/API verification matrix
+│   ├── SECURITY_REPORT.md        # Security architecture, threat mitigations & audit findings
+│   ├── PROJECT_REPORT.md         # Full 24-chapter technical project report (Markdown)
+│   └── HPS-Tools-Complete-Project-Report.pdf  # Formatted 24-chapter PDF project report
 │
 ├── src/                          # Application source code
-│   ├── assets/                   # Vector graphics, logos, and static design elements
 │   ├── components/               # Modular, reusable presentation UI components
-│   │   ├── common/               # Core atomic elements (Icon, Logo, Badge, ToolCard)
-│   │   ├── layout/               # Global framing (Header, Footer, WorkspaceShell, ThemeModal)
-│   │   ├── navigation/           # Navigation links and breadcrumb trails
-│   │   ├── forms/                # Form fields (InputField, SelectField, SliderField)
-│   │   ├── buttons/              # Interactive controls (Button, CopyButton)
-│   │   └── dialogs/              # Modals and alert dialog frames (Modal)
+│   │   ├── ai/                   # AiChatDrawer.tsx (Gemini + conversion assistant) & HelpDeskKnowledgeBase.tsx
+│   │   ├── auth/                 # AuthModal.tsx (Sign In, Sign Up, Forgot Password, session menu)
+│   │   ├── common/               # Core atomic elements (Icon, Logo, BrandWatermark)
+│   │   ├── feedback/             # FeedbackModal.tsx (verified feedback submission backed by /api/feedback)
+│   │   ├── layout/               # Header.tsx, Footer.tsx, WorkspaceShell.tsx, ThemeModal.tsx
+│   │   └── user/                 # UserWorkspaceModal.tsx (personal saved workspace items)
 │   │
 │   ├── constants/                # Single sources of truth for static configurations
-│   │   ├── toolsRegistry.ts      # Complete metadata and tags for all 21 tools
-│   │   ├── routes.ts             # Canonical URL paths across the app
-│   │   ├── themePresets.ts       # 6 starter color schemes + Dark Mode
+│   │   ├── toolsRegistry.ts      # Complete metadata and tags for all 22 tools
 │   │   └── index.ts              # Central exports
 │   │
-│   ├── features/                 # Self-contained business capability slices
-│   │   ├── admin/                # Admin controls, metrics, announcement banner settings
-│   │   ├── authentication/       # User profile session, token management, and login modal
-│   │   ├── feedback/             # Real-time feedback submission & 5-star rating system
-│   │   ├── saved-tools/          # User personal workspace & work item persistence
-│   │   ├── search/               # Real-time search engine with keyword filtering
-│   │   └── theme/                # Dynamic CSS custom property theme manager
-│   │
+│   ├── data/                     # Static structured datasets (category metadata, help guides)
+│   ├── features/                 # Feature-scoped slices & domain helpers
 │   ├── hooks/                    # Reusable React hooks
-│   │   ├── useAuth.ts            # Current authenticated session and permissions
-│   │   ├── useTheme.ts           # Active appearance, dark mode, and color overrides
-│   │   ├── useLocalStorage.ts    # Type-safe browser storage hook
-│   │   └── useToolSearch.ts      # Live catalog search and category filtering
 │   │
 │   ├── pages/                    # Top-level route views
-│   │   ├── Home/                 # Directory homepage with live search and category pills
-│   │   ├── About/                # Philosophy, security architecture, and hosting info
-│   │   ├── PrivacyPolicy/        # 100% in-browser privacy policy and terms
-│   │   ├── NotFound/             # 404 handler with recommended quick tools
-│   │   ├── Admin/                # Secure administrative dashboard (/admin)
-│   │   └── Appearance/           # Dedicated theme customizer page (/settings/appearance)
+│   │   ├── HomePage.tsx          # Directory homepage with live search, category pills & 22 tool cards
+│   │   ├── AboutPage.tsx         # Platform overview, processing architecture & hosting details
+│   │   ├── PrivacyPolicyPage.tsx # Accurate client-side tool & server API privacy disclosure
+│   │   ├── NotFoundPage.tsx      # 404 handler with quick tool navigation
+│   │   ├── AdminDashboardPage.tsx # Owner-only admin portal (/admin — not linked in public nav/footer)
+│   │   ├── ResetPasswordPage.tsx # Single-use password reset token verification & password update (/reset-password)
+│   │   └── AppearanceSettingsPage.tsx # Theme customizer page (/settings/appearance)
 │   │
-│   ├── services/                 # Pure TypeScript business logic and network adapters
-│   │   ├── api/                  # Fetch client and HTTP adapters for /api/* endpoints
-│   │   ├── authentication/       # Cryptographic tokens, auth persistence, and sessions
-│   │   ├── file-conversion/      # Client-side generators (PDF, DOCX, PPTX, Canvas image)
-│   │   └── storage/              # Resilient localStorage abstractions
+│   ├── services/                 # Business logic, client conversion engines & API adapters
+│   │   ├── admin/                # siteConfigService.ts
+│   │   ├── auth/                 # authService.ts (memory-only bearer token, safe JSON parser, password strength)
+│   │   ├── conversion/           # pdfService.ts, docxService.ts, pptxService.ts, imageService.ts
+│   │   ├── feedback/             # feedbackService.ts
+│   │   ├── file-conversion/      # Legacy path exports preserving module structure compatibility
+│   │   └── image/                # backgroundRemovalService.ts, passportService.ts, resizerService.ts
 │   │
-│   ├── tools/                    # Dedicated workspace folders for all 21 tools
-│   │   ├── calculator/           # Smart mathematical calculator with precedence
-│   │   ├── password-generator/   # Cryptographically secure random password generator
-│   │   ├── word-counter/         # Live word, character, and reading time counter
-│   │   ├── unit-converter/       # Universal metric/imperial multi-category converter
-│   │   ├── date-of-birth-calculator/ # Age, leap year, and milestone countdown
-│   │   ├── loan-calculator/      # Loan, mortgage, and full amortization schedule
-│   │   ├── passport-photo-maker/ # Biometric ID photo generator (35x45mm, 2x2 inch, 300 DPI)
-│   │   ├── image-resizer/        # Pixel, cm, and inch image scaler with aspect lock
-│   │   ├── convert-all/          # Multi-format document conversion hub
-│   │   ├── pdf-to-image/         # High-resolution PDF page image extractor
-│   │   ├── image-to-pdf/         # Multi-image to PDF compiler with page margins
-│   │   ├── pdf-to-word/          # PDF to Microsoft Word (.docx) transformer
-│   │   ├── word-to-pdf/          # Word (.docx) to PDF compiler
-│   │   ├── word-to-image/        # Word (.docx) to PNG cards renderer
-│   │   ├── image-to-word/        # Scans/photos to Microsoft Word (.docx) packager
-│   │   ├── pdf-to-powerpoint/    # PDF slides to Microsoft PowerPoint (.pptx)
-│   │   ├── powerpoint-to-pdf/    # PowerPoint (.pptx) to PDF handout compiler
-│   │   ├── image-to-powerpoint/  # Images to 16:9 PowerPoint (.pptx) presentations
-│   │   ├── powerpoint-to-image/  # PowerPoint slide decks to PNG graphic cards
-│   │   ├── jpg-to-png/           # Lossless JPG to transparent PNG converter
-│   │   └── png-to-jpg/           # PNG to compressed JPG with custom fill
+│   ├── themes/                   # themeManager.ts & 6 visual theme presets + dark mode
+│   │
+│   ├── tools/                    # Dedicated workspace folders for all 22 tools
+│   │   ├── calculator/           # Smart Calculator (/tools/calculator)
+│   │   ├── password-generator/   # Secure Password Generator (/tools/password-generator)
+│   │   ├── word-counter/         # Live Word & Text Counter (/tools/word-counter)
+│   │   ├── unit-converter/       # Universal Unit Converter (/tools/unit-converter)
+│   │   ├── dob-calculator/       # Date of Birth Calculator (/tools/dob-calculator)
+│   │   ├── date-of-birth-calculator/ # Compatibility alias folder
+│   │   ├── loan-calculator/      # Loan & Mortgage Calculator (/tools/loan-calculator)
+│   │   ├── passport-photo-maker/ # Biometric Passport Photo Maker (/tools/passport-photo-maker)
+│   │   ├── image-resizer/        # Precision Image Resizer (/tools/image-resizer)
+│   │   ├── image-background-changer/ # Image Background Colour Changer (/tools/image-background-changer)
+│   │   ├── convert-all/          # Convert All Hub (/tools/convert-all) & DocumentConverterWorkspace.tsx
+│   │   ├── pdf-to-image/         # PDF to Image Extractor (/tools/pdf-to-image)
+│   │   ├── image-to-pdf/         # Image to PDF Converter (/tools/image-to-pdf)
+│   │   ├── pdf-to-word/          # PDF to Word (DOCX) (/tools/pdf-to-word)
+│   │   ├── word-to-pdf/          # Word (DOCX) to PDF (/tools/word-to-pdf)
+│   │   ├── word-to-image/        # Word (DOCX) to Image (/tools/word-to-image)
+│   │   ├── image-to-word/        # Image to Word (DOCX) (/tools/image-to-word)
+│   │   ├── pdf-to-powerpoint/    # PDF to PowerPoint (PPTX) (/tools/pdf-to-powerpoint)
+│   │   ├── powerpoint-to-pdf/    # PowerPoint (PPTX) to PDF (/tools/powerpoint-to-pdf)
+│   │   ├── image-to-powerpoint/  # Image to PowerPoint (PPTX) (/tools/image-to-powerpoint)
+│   │   ├── powerpoint-to-image/  # PowerPoint (PPTX) to Image (/tools/powerpoint-to-image)
+│   │   ├── jpg-to-png/           # JPG to PNG Converter (/tools/jpg-to-png)
+│   │   └── png-to-jpg/           # PNG to JPG Converter (/tools/png-to-jpg)
 │   │
 │   ├── types/                    # TypeScript interfaces, unions, and data shapes
-│   ├── utils/                    # Pure deterministic utility functions (math, dob, loan, etc.)
-│   ├── App.tsx                   # Master application coordinator and client-side router
+│   ├── utils/                    # Pure deterministic logic (calculator, loan, dob, text, password, converter)
+│   ├── App.tsx                   # Client-side SPA router and global modal/drawer state coordinator
 │   ├── index.css                 # Tailwind CSS v4 directives and CSS custom properties
 │   └── main.tsx                  # React 19 DOM entry point
 │
-├── tests/                        # Comprehensive test suites
-│   ├── unit/                     # Unit tests for core algorithms (math, loan, dob, text, units)
-│   ├── tools/                    # Tool registry verification tests
-│   └── integration/              # Project structure and filesystem integrity tests
+├── tests/                        # Automated Node.js test runner suites (tsx --test)
+│   ├── unit/                     # Core utility, security, conversion XML & API safety tests
+│   ├── tools/                    # 22-tool catalog & Help Desk knowledge base checks
+│   └── integration/              # Express/Netlify handler, auth/RBAC, forgot-password & filesystem integrity tests
 │
-├── server.ts                     # Express production server & API handler for /api/*
-├── vite.config.ts                # Vite build and development server configuration
-├── tsconfig.json                 # TypeScript compiler options
-└── package.json                  # Dependencies, build scripts, and metadata
+├── server.ts                     # Express full-stack server & Vite dev middleware (/api/* + SPA fallback)
+├── netlify.toml                  # Netlify build settings, function bundler config & redirects
+├── vite.config.ts                # Vite build and dev server configuration
+├── tsconfig.json                 # TypeScript strict compiler configuration
+├── .env.example                  # Documented server environment variable template (no real secrets)
+└── package.json                  # Runtime dependencies, build scripts, and npm scripts
 ```
 
 ---
 
 ## 2. Key Architectural Principles
 
-### 1. In-Browser Client-Side Processing
-All mathematical computations, text analysis, document parsing, image manipulations, and file conversions occur **strictly on the user's client machine** using JavaScript, WebAssembly, and HTML5 Canvas. No confidential user files are transmitted to backend servers.
+### 1. Client-Side Tool Execution & Honest Server Boundaries
+All **22 utility tools** — calculators, password generation, text counting, unit conversion, passport photo framing, image resizing, background color replacement, and PDF/Word/PowerPoint/Image conversions — run **100% locally in the user's browser** using JavaScript, HTML5 Canvas, Web Crypto API, `pdfjs-dist`, `jspdf`, `pdf-lib`, `docx`, `jszip`, and `pptxgenjs`. Files opened inside tools stay on the user's device. Optional platform capabilities (user registration/login, forgot-password email delivery, user feedback submission, owner admin controls, and AI Assistant chat messages) communicate with server `/api/*` endpoints (`server.ts` locally / `netlify/functions/api.ts` on Netlify).
 
-### 2. Zero-Spaghetti Modular Workspaces
-Each tool resides in its own isolated folder within `src/tools/<tool-name>/`. Every tool exposes an `index.ts` and renders inside a standard `WorkspaceShell`. Modifying one tool cannot inadvertently break another tool.
+### 2. Modular Workspaces & Shared Conversion Pipeline
+Every tool renders inside `WorkspaceShell` (`src/components/layout/WorkspaceShell.tsx`) for consistent breadcrumbs, descriptions, mobile responsiveness, and related-tool navigation. The 12 dedicated document/image converters share `DocumentConverterWorkspace.tsx` + `converterConfigs.ts` to enforce uniform 50MB file validation, progress indicators, multi-file blob URL revocation, and accessible download actions.
 
-### 3. Centralized Registry
-`src/constants/toolsRegistry.ts` acts as the single source of truth for tool IDs, names, search keywords, categories, and paths. Adding a new tool only requires creating its workspace folder and registering its entry in `toolsRegistry.ts`.
+### 3. Dual Runtime API Parity (`server.ts` & `netlify/functions/api.ts`)
+During local development and standalone Node deployment, `server.ts` handles `/api/*` routes alongside Vite middleware (`npm run dev`). In Netlify serverless production, `netlify.toml` and `public/_redirects` route `/api/*` to `/.netlify/functions/api/:splat`, while `src/services/auth/authService.ts` inspects `Content-Type` and HTML markers before `JSON.parse()` so static HTML fallback responses never cause `Unexpected token '<'` errors.
 
-### 4. Resilient Multi-Layer Theming
-The visual system uses CSS custom properties (`--hps-primary`, `--hps-accent`, `--hps-bg`, `--hps-surface`, `--hps-text`, `--hps-border`). When a user switches presets or adjusts custom hex colors in `/settings/appearance`, the changes take effect instantaneously across all components without reloading.
+### 4. Multi-Layer CSS Variable Theming
+Visual customization uses CSS custom properties (`--hps-primary`, `--hps-accent`, `--hps-bg`, `--hps-surface`, `--hps-text`, `--hps-border`) managed by `src/themes/themeManager.ts`, enabling instant switching across 6 presets and Light/Dark modes.

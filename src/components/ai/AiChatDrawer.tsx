@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Icon } from '../common/Icon';
-import { renderPdfPagesFallback } from '../../services/conversion/pdfService';
+import { renderPdfPages } from '../../services/conversion/pdfService';
 import { convertImage, ConvertedFileItem, triggerDownload } from '../../services/conversion/imageService';
 import { HelpDeskKnowledgeBase } from './HelpDeskKnowledgeBase';
 
@@ -39,7 +39,7 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({
       {
         id: 'welcome-msg',
         role: 'assistant',
-        content: `👋 **Hello! I'm your HPS AI Assistant.**\n\nI can directly fulfill your work across all 21 tools:\n- 📄 **Convert PDF to Image** (attach a PDF or ask me)\n- 🖼️ **Transcode JPG to PNG / PNG to JPG**\n- 📷 **Passport Photo Maker**\n- 📐 **Image Resizer**\n- 📊 **Loan & EMI Calculator**\n- 🔑 **Password Generator** & **DOB Age Calculator**\n\nHow can I help you today?`,
+        content: `👋 **Hello! I'm your HPS AI Assistant.**\n\nI can directly fulfill your work across all 22 tools:\n- 📄 **Convert PDF to Image** (attach a PDF or ask me)\n- 🖼️ **Transcode JPG to PNG / PNG to JPG**\n- 🎨 **Image Background Colour Changer**\n- 📷 **Passport Photo Maker**\n- 📐 **Image Resizer**\n- 📊 **Loan & EMI Calculator**\n- 🔑 **Password Generator** & **DOB Age Calculator**\n\nHow can I help you today?`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       },
     ];
@@ -89,10 +89,15 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({
     file: File,
     workType: 'pdf-to-image' | 'jpg-to-png' | 'png-to-jpg' | 'image-to-pdf'
   ): Promise<ConvertedFileItem[]> => {
+    if (file.size === 0) {
+      throw new Error('The uploaded file is empty (0 bytes).');
+    }
+    if (file.size > 50 * 1024 * 1024) {
+      throw new Error('File exceeds the 50 MB size limit.');
+    }
     setStatusText('Processing file with client-side engine...');
     if (workType === 'pdf-to-image') {
-      const results = await renderPdfPagesFallback(file);
-      return results;
+      return renderPdfPages(file);
     }
 
     if (workType === 'jpg-to-png') {
@@ -105,7 +110,6 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({
       return [res];
     }
 
-    // Default image conversion
     const res = await convertImage(file, { format: 'image/png', quality: 0.92 });
     return [res];
   };
@@ -243,6 +247,11 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({
             toolPath: '/tools/dob-calculator',
             toolLabel: 'Open Date of Birth Calculator',
           };
+        } else if (lowerText.includes('background')) {
+          actionPrompt = {
+            toolPath: '/tools/image-background-changer',
+            toolLabel: 'Open Image Background Colour Changer',
+          };
         } else if (lowerText.includes('resize')) {
           actionPrompt = {
             toolPath: '/tools/image-resizer',
@@ -271,7 +280,7 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({
       const fallbackMsg: ChatMessage = {
         id: 'error-' + Date.now().toString(36),
         role: 'assistant',
-        content: `I encountered an issue processing that action. You can directly access the tool in the catalog or attach your file again.`,
+        content: `⚠️ Could not process your file: ${err?.message || 'Unexpected error.'}\n\nPlease verify the file format or open the dedicated tool workspace directly.`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, fallbackMsg]);

@@ -33,7 +33,17 @@ export const ImageResizerTool: React.FC<ImageResizerToolProps> = ({ onNavigate }
   const [processing, setProcessing] = useState<boolean>(false);
   const [result, setResult] = useState<ResizeResult | null>(null);
 
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const prevResultUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (prevResultUrlRef.current?.startsWith('blob:')) {
+        URL.revokeObjectURL(prevResultUrlRef.current);
+      }
+    };
+  }, []);
 
   // Initialize demo image
   useEffect(() => {
@@ -71,16 +81,36 @@ export const ImageResizerTool: React.FC<ImageResizerToolProps> = ({ onNavigate }
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setSelectedFile(file);
+      if (file.size === 0) {
+        setErrorMessage('The selected image file is empty (0 bytes).');
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        setErrorMessage('Image file exceeds the 20MB safety limit.');
+        return;
+      }
+      if (file.type && !file.type.startsWith('image/')) {
+        setErrorMessage('Unsupported format. Please upload PNG, JPG, or WebP.');
+        return;
+      }
+
+      setErrorMessage(null);
+      const objectUrl = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
         const w = img.naturalWidth || img.width;
         const h = img.naturalHeight || img.height;
+        setSelectedFile(file);
         setOriginalDimensions({ width: w, height: h });
         setWidth(w);
         setHeight(h);
       };
-      img.src = URL.createObjectURL(file);
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        setErrorMessage('Could not decode image. Please upload a valid PNG, JPG, or WebP file.');
+      };
+      img.src = objectUrl;
     }
   };
 
@@ -112,6 +142,7 @@ export const ImageResizerTool: React.FC<ImageResizerToolProps> = ({ onNavigate }
   const handleProcessResize = useCallback(async () => {
     if (!selectedFile) return;
     setProcessing(true);
+    setErrorMessage(null);
     try {
       const res = await processImageResize(selectedFile, {
         unit,
@@ -123,9 +154,14 @@ export const ImageResizerTool: React.FC<ImageResizerToolProps> = ({ onNavigate }
         format,
         quality,
       });
+      if (prevResultUrlRef.current?.startsWith('blob:') && prevResultUrlRef.current !== res.url) {
+        URL.revokeObjectURL(prevResultUrlRef.current);
+      }
+      prevResultUrlRef.current = res.url;
       setResult(res);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      setErrorMessage(err?.message || 'Image resize operation failed.');
     } finally {
       setProcessing(false);
     }
@@ -153,8 +189,14 @@ export const ImageResizerTool: React.FC<ImageResizerToolProps> = ({ onNavigate }
       iconName="Maximize2"
       onNavigate={onNavigate}
     >
-      <div className="space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="space-y-6 sm:space-y-8">
+        {errorMessage && (
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-2">
+            <Icon name="AlertCircle" size={16} className="shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           {/* Controls Column (5 cols) */}
           <div className="lg:col-span-5 p-6 rounded-2xl border border-hps-border bg-hps-surface shadow-xs space-y-6">
             <div className="flex items-center justify-between pb-2 border-b border-hps-border">

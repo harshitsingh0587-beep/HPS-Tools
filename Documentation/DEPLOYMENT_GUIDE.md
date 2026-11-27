@@ -1,102 +1,78 @@
-# HPS Tools — Free Hosting & Production Deployment Guide
+# HPS Tools — Hosting & Production Deployment Guide
 
-HPS Tools is architected for zero cloud hosting fees. Because all 21 tools operate 100% in the user's browser, the application can be hosted on free static hosting tiers worldwide with global CDN caching.
+HPS Tools runs all **22 utility tools** directly inside the visitor's browser, keeping compute costs near zero while using lightweight server endpoints (`server.ts` or `netlify/functions/api.ts`) for optional accounts, password recovery, feedback submissions, owner admin controls, and AI Assistant requests.
 
 ---
 
-## 1. Deploying to Netlify (Recommended)
+## 1. Deploying to Netlify (Recommended Serverless + CDN Setup)
 
-Netlify provides a generous free tier with automated Git CI/CD and global CDN distribution.
+HPS Tools is preconfigured for Netlify via `netlify.toml`, `public/_redirects`, and `netlify/functions/api.ts`.
 
-### Option A: Deploy via GitHub (Continuous Deployment)
-1. Push your HPS Tools repository to your GitHub account:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial HPS Tools commit"
-   git remote add origin https://github.com/<your-username>/hpstools.git
-   git push -u origin main
-   ```
-2. Log into [Netlify.com](https://www.netlify.com).
-3. Click **Add new site** → **Import an existing project** → **GitHub**.
-4. Select your `hpstools` repository.
-5. Netlify will detect the project settings automatically:
-   - **Build command**: `npm run build`
-   - **Publish directory**: `dist`
-6. Click **Deploy hpstools**.
+### Build & Redirect Configuration (`netlify.toml`)
+```toml
+[build]
+  publish = "dist"
+  command = "npm run build"
 
-### Netlify Serverless API & SPA Routing
-HPS Tools includes built-in Netlify Functions (`netlify/functions/api.ts`) and full Netlify configuration (`netlify.toml` and `public/_redirects`).
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
-1. **API Requests**: `/api/*` requests are automatically routed to the serverless API handler (`/.netlify/functions/api/:splat`), providing full user registration, login, session tokens, feedback, and admin endpoints.
-2. **Client SPA Routing**: All user-facing routes (e.g. `/tools/calculator`, `/admin`, `/about`) are served by `/index.html`:
-```text
-/api/*    /.netlify/functions/api/:splat    200
-/*        /index.html                       200
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
 ```
-When Vite builds into `dist`, this file is automatically placed at `dist/_redirects`, ensuring both API endpoints and SPA navigation work seamlessly with zero 404 or JSON parse errors.
+
+Because `/api/*` appears **before** `/*` in both `netlify.toml` and `public/_redirects`, API calls such as `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/forgot-password`, and `POST /api/feedback` resolve to `/.netlify/functions/api` and always return valid JSON rather than `index.html`. As an additional defense layer, `src/services/auth/authService.ts` inspects `Content-Type` and leading HTML tags before parsing JSON and falls back to `/.netlify/functions/api/*` automatically if static rewrites ever return HTML.
+
+### Required & Recommended Netlify Environment Variables
+In **Netlify Dashboard → Site configuration → Environment variables**, set:
+
+| Variable | Required? | Purpose |
+| :--- | :--- | :--- |
+| `SESSION_SECRET` | **Recommended** | Random 32+ char string used to sign HMAC-SHA256 bearer tokens across serverless invocations. |
+| `ADMIN_EMAIL` | **Recommended** | Owner login email address for `/admin` (e.g., `admin@hpstools.com`). |
+| `ADMIN_PASSWORD` | **Recommended** | Strong owner password for `/admin` (`>= 8` chars; if unset, first-time `/admin` claim creates it in memory). |
+| `SMTP_HOST` | For Forgot Password | `smtp.gmail.com` for Gmail SMTP delivery. |
+| `SMTP_PORT` | For Forgot Password | `587` (STARTTLS) or `465` (`SMTP_SECURE="true"`). |
+| `SMTP_USER` | For Forgot Password | Gmail address sending reset links. |
+| `SMTP_PASS` | For Forgot Password | 16-character Google App Password (with 2FA enabled on the Gmail account). |
+| `SMTP_FROM` | Optional | Display sender name/address (`HPS Tools Security <your-gmail@gmail.com>`). |
+| `GEMINI_API_KEY` | Optional (Node server) | Enables server-side Gemini responses on `server.ts` (`/api/ai/chat`). |
+
+### Continuous Deployment via GitHub
+1. Push your repository to GitHub (`git push origin main`).
+2. In Netlify, choose **Add new site → Import an existing project → GitHub**.
+3. Confirm build command `npm run build` and publish directory `dist`.
+4. Add the environment variables above and trigger a deploy.
+
+> **Persistence Note for Netlify Functions:** `netlify/functions/api.ts` persists users, feedback, and site config to `/tmp/hps_store.json` across warm container invocations. Setting `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SESSION_SECRET` in Netlify Environment Variables guarantees consistent owner login behavior across cold starts.
 
 ---
 
-## 2. Deploying to Vercel
+## 2. Full-Stack Node.js / VPS / Cloud Run Deployment
 
-1. Install the Vercel CLI or connect your Git repository at [Vercel.com](https://vercel.com):
-   ```bash
-   npm i -g vercel
-   vercel
-   ```
-2. Settings:
-   - **Framework Preset**: Vite
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-3. Click **Deploy**.
+To run the unified Express application (`server.ts`) directly on Node.js:
 
----
-
-## 3. Deploying to GitHub Pages
-
-1. In `vite.config.ts`, if your GitHub Pages repository is hosted at `https://<username>.github.io/<repo-name>/`, set:
-   ```ts
-   base: '/<repo-name>/',
-   ```
-2. Build the project:
+1. Compile the Vite frontend into `dist/`:
    ```bash
    npm run build
    ```
-3. Copy `dist/index.html` to `dist/404.html` so GitHub Pages routes all paths to your React SPA:
-   ```bash
-   cp dist/index.html dist/404.html
-   ```
-4. Push the `dist` folder to your `gh-pages` branch.
-
----
-
-## 4. Deploying to Cloudflare Pages
-
-1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com) and go to **Workers & Pages**.
-2. Click **Create application** → **Pages** → **Connect to Git**.
-3. Build configuration:
-   - **Framework preset**: Vite
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-4. Deploy!
-
----
-
-## 5. Full-Stack Node.js / Docker Deployment
-
-If you want to host the Express backend alongside the static bundle:
-
-1. Build the frontend:
-   ```bash
-   npm run build
-   ```
-2. Run the Express server:
-   ```bash
-   node server.ts
-   ```
-   Or using tsx:
+2. Set production environment variables (`NODE_ENV=production`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SMTP_*`, `GEMINI_API_KEY`).
+3. Start the Node server on port `3000`:
    ```bash
    npm start
    ```
-3. Expose port 3000 behind Nginx, Caddy, or a Cloud Run / VPS reverse proxy.
+   When `NODE_ENV=production`, `server.ts` serves static assets from `dist/` and handles all `/api/*` endpoints in one process.
+
+---
+
+## 3. Static CDN Previews (Vercel / Cloudflare Pages / GitHub Pages)
+
+Client-only tools run on any static CDN host (`npm run build`, output `dist/`). Note that static hosts without Netlify Functions or `server.ts` will not have backend `/api/*` execution unless API rewrites are mapped to a serverless backend.

@@ -119,21 +119,54 @@ export const ImageBackgroundChangerTool: React.FC<ImageBackgroundChangerToolProp
     }
   }, []);
 
+  // Cleanup created object URLs on unmount or replacement
+  const prevPreviewUrlRef = useRef<string | null>(null);
+  const prevResultUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (prevPreviewUrlRef.current?.startsWith('blob:')) {
+        URL.revokeObjectURL(prevPreviewUrlRef.current);
+      }
+      if (prevResultUrlRef.current?.startsWith('blob:')) {
+        URL.revokeObjectURL(prevResultUrlRef.current);
+      }
+    };
+  }, []);
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      setSelectedFile(file);
+      if (file.size === 0) {
+        setErrorMessage('The selected image file is empty (0 bytes). Please upload a valid photo.');
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        setErrorMessage('Image file exceeds the 20MB safety limit. Please resize or choose a smaller image.');
+        return;
+      }
+      if (file.type && !file.type.startsWith('image/')) {
+        setErrorMessage('Unsupported file format. Please upload a PNG, JPG, or WebP image.');
+        return;
+      }
+
       setErrorMessage(null);
       setManualSampleColor(null);
 
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
+        if (prevPreviewUrlRef.current?.startsWith('blob:')) {
+          URL.revokeObjectURL(prevPreviewUrlRef.current);
+        }
+        prevPreviewUrlRef.current = url;
+        setSelectedFile(file);
         setOriginalDimensions({ width: img.naturalWidth, height: img.naturalHeight });
         setImagePreviewUrl(url);
       };
       img.onerror = () => {
-        setErrorMessage('Failed to load image. Please provide a valid JPG, PNG, or WebP file.');
+        URL.revokeObjectURL(url);
+        setErrorMessage('Failed to decode image. Please provide a valid JPG, PNG, or WebP file.');
       };
       img.src = url;
     }
@@ -167,6 +200,10 @@ export const ImageBackgroundChangerTool: React.FC<ImageBackgroundChangerToolProp
         mode: segmentationMode,
       });
 
+      if (prevResultUrlRef.current?.startsWith('blob:') && prevResultUrlRef.current !== res.outputUrl) {
+        URL.revokeObjectURL(prevResultUrlRef.current);
+      }
+      prevResultUrlRef.current = res.outputUrl;
       setResult(res);
     } catch (err: any) {
       console.error('Background change failed:', err);

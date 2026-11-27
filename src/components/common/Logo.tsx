@@ -68,12 +68,12 @@ export const Logo: React.FC<LogoProps> = ({ size = 'md', showTagline = false, cl
       </div>
 
       <div className="flex flex-col">
-        <div className="flex items-center gap-1.5 leading-none">
-          <span className="font-extrabold tracking-tight text-hps-text text-xl">HPS</span>
-          <span className="font-semibold text-hps-accent text-xl">Tools</span>
+        <div className="flex items-center gap-1 leading-none whitespace-nowrap">
+          <span className="font-extrabold tracking-tight text-hps-text text-base sm:text-xl">HPS</span>
+          <span className="font-semibold text-hps-accent text-base sm:text-xl">Tools</span>
         </div>
         {showTagline && (
-          <span className="text-xs text-hps-muted font-medium mt-0.5 tracking-wide">
+          <span className="hidden sm:block text-xs text-hps-muted font-medium mt-0.5 tracking-wide whitespace-nowrap">
             Simple Tools. One Place.
           </span>
         )}

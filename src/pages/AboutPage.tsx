@@ -33,7 +33,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
         <p className="text-sm text-hps-muted leading-relaxed max-w-2xl pt-2">
-          HPS Tools was engineered to solve a common frustration with modern utility websites: cluttered popups, invasive cookie trackers, fake reviews, and slow server queues. Every tool in our suite runs directly inside your browser on your own machine.
+          HPS Tools was engineered to eliminate ad clutter, trackers, and fake utilities. All 22 document converters, image editors, and calculators run directly inside your browser, while optional user accounts, feedback, and the AI Assistant run on dedicated server endpoints.
         </p>
       </div>
 
@@ -43,9 +43,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="p-3 rounded-xl bg-hps-primary/10 text-hps-primary w-fit">
             <Icon name="ShieldCheck" size={24} />
           </div>
-          <h2 className="text-base font-bold text-hps-text">100% Client-Side</h2>
+          <h2 className="text-base font-bold text-hps-text">Browser-Local File Tools</h2>
           <p className="text-xs text-hps-muted leading-relaxed">
-            Your photos, PDF documents, passwords, and loan numbers never leave your browser. Processing occurs locally in memory.
+            Your photos, PDF, Word, and PowerPoint files are processed locally inside browser memory without uploading documents to external servers.
           </p>
         </div>
 

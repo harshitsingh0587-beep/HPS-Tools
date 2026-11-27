@@ -15,75 +15,104 @@ export interface UserProfile {
   avatarInitials: string;
   savedWork: UserWorkItem[];
   joinedAt: string;
-  passwordHash?: string;
 }
 
 const USERS_STORAGE_KEY = 'hps_users_database';
 const CURRENT_USER_KEY = 'hps_current_user_session';
-const AUTH_TOKEN_KEY = 'hps_auth_token';
+const LEGACY_AUTH_TOKEN_KEY = 'hps_auth_token';
+
+// Keep active bearer token in memory only (never persist bearer tokens in localStorage)
+let inMemoryAuthToken: string | null = null;
+
+try {
+  if (typeof localStorage !== 'undefined') {
+    localStorage.removeItem(LEGACY_AUTH_TOKEN_KEY);
+  }
+} catch {
+  // Ignore SSR / test env without localStorage
+}
 
 export function getAuthToken(): string | null {
-  try {
-    return localStorage.getItem(AUTH_TOKEN_KEY);
-  } catch {
-    return null;
-  }
+  return inMemoryAuthToken;
 }
 
 export function getAllUsers(): UserProfile[] {
   try {
+    if (typeof localStorage === 'undefined') return [];
     const raw = localStorage.getItem(USERS_STORAGE_KEY);
     if (raw) {
       const users: UserProfile[] = JSON.parse(raw);
-      if (Array.isArray(users)) return users;
+      if (Array.isArray(users)) {
+        return users.map(({ ...u }: any) => {
+          delete u.passwordHash;
+          return u as UserProfile;
+        });
+      }
     }
   } catch (e) {
-    console.error('Failed to read users database', e);
+    console.error('Failed to read users cache', e);
   }
   return [];
 }
 
 export function getCurrentUser(): UserProfile | null {
   try {
+    if (typeof localStorage === 'undefined') return null;
+    // If no active bearer token in memory, an admin profile stored in localStorage must NOT grant automatic dashboard entry
     const raw = localStorage.getItem(CURRENT_USER_KEY);
     if (raw) {
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      delete parsed.passwordHash;
+      if (parsed?.role === 'admin' && !inMemoryAuthToken) {
+        return null;
+      }
+      return parsed;
     }
   } catch (e) {
     console.error('Failed to read current session', e);
   }
-  // Visitors default to unauthenticated (null). No auto-admin bypass.
   return null;
 }
 
 export function saveSession(user: UserProfile | null, token?: string): void {
   try {
     if (user) {
-      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+      const cleanUser: UserProfile = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        avatarInitials: user.avatarInitials,
+        savedWork: Array.isArray(user.savedWork) ? user.savedWork : [],
+        joinedAt: user.joinedAt,
+      };
       if (token) {
-        localStorage.setItem(AUTH_TOKEN_KEY, token);
+        inMemoryAuthToken = token;
       }
-      // Also cache in local users collection
-      const all = getAllUsers();
-      const idx = all.findIndex((u) => u.id === user.id);
-      if (idx >= 0) {
-        all[idx] = user;
-      } else {
-        all.push(user);
+      if (typeof localStorage !== 'undefined') {
+        localStorage.removeItem(LEGACY_AUTH_TOKEN_KEY);
+        localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(cleanUser));
+        const all = getAllUsers();
+        const idx = all.findIndex((u) => u.id === cleanUser.id);
+        if (idx >= 0) {
+          all[idx] = cleanUser;
+        } else {
+          all.push(cleanUser);
+        }
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(all));
       }
-      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(all));
     } else {
-      localStorage.removeItem(CURRENT_USER_KEY);
-      localStorage.removeItem(AUTH_TOKEN_KEY);
+      inMemoryAuthToken = null;
+      if (typeof localStorage !== 'undefined') {
+        localStorage.removeItem(CURRENT_USER_KEY);
+        localStorage.removeItem(LEGACY_AUTH_TOKEN_KEY);
+      }
     }
   } catch (err) {
     console.error('Error saving session', err);
   }
 }
 
-/**
- * Helper to safely request JSON without throwing "Unexpected token '<', '<!DOCTYPE ...'" on HTML error pages
- */
 interface SafeApiResponse<T = any> {
   ok: boolean;
   status: number;
@@ -113,6 +142,9 @@ export async function hashPasswordClient(password: string): Promise<string> {
   return 'hps-hash-' + Math.abs(hash).toString(16);
 }
 
+/**
+ * Safely fetches JSON without throwing SyntaxError on HTML SPA fallback pages.
+ */
 export async function requestApiJson<T = any>(
   url: string,
   options: RequestInit = {}
@@ -122,11 +154,13 @@ export async function requestApiJson<T = any>(
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
     const rawText = await res.text();
 
+    const trimmed = rawText.trim();
     const isHtml =
       contentType.includes('text/html') ||
-      rawText.trim().startsWith('<!DOCTYPE') ||
-      rawText.trim().startsWith('<html') ||
-      rawText.trim().startsWith('<head');
+      trimmed.startsWith('<!DOCTYPE') ||
+      trimmed.startsWith('<!doctype') ||
+      trimmed.startsWith('<html') ||
+      trimmed.startsWith('<head');
 
     if (isHtml) {
       return {
@@ -138,7 +172,7 @@ export async function requestApiJson<T = any>(
     }
 
     try {
-      const data = rawText ? JSON.parse(rawText) : {};
+      const data = trimmed ? JSON.parse(trimmed) : {};
       if (!res.ok) {
         return {
           ok: false,
@@ -168,8 +202,84 @@ export async function requestApiJson<T = any>(
   }
 }
 
+async function callApiWithNetlifyFallback<T = any>(
+  apiPath: string,
+  options: RequestInit = {}
+): Promise<SafeApiResponse<T>> {
+  let res = await requestApiJson<T>(`/api${apiPath}`, options);
+  if (res.isHtml || res.status === 404) {
+    res = await requestApiJson<T>(`/.netlify/functions/api${apiPath}`, options);
+  }
+  return res;
+}
+
 /**
- * Real Server-side login with password, with safe response parsing and Netlify function fallback
+ * Queries whether the site administrator account has been configured via env or owner claim.
+ */
+export async function getAdminStatus(): Promise<{
+  adminConfigured: boolean;
+  adminEmail?: string;
+  error?: string;
+}> {
+  const res = await callApiWithNetlifyFallback<{ adminConfigured: boolean; adminEmail?: string }>(
+    '/admin/status'
+  );
+  if (res.ok && res.data) {
+    return {
+      adminConfigured: Boolean(res.data.adminConfigured),
+      adminEmail: res.data.adminEmail,
+    };
+  }
+  return {
+    adminConfigured: true,
+    error: res.error || 'Could not reach admin status endpoint.',
+  };
+}
+
+/**
+ * Performs one-time owner admin setup when ADMIN_PASSWORD is not configured in env.
+ */
+export async function claimAdminAccess(
+  email: string,
+  password: string,
+  name = 'Harshit'
+): Promise<{ success: boolean; user?: UserProfile; error?: string }> {
+  const cleanEmail = email.trim().toLowerCase();
+  if (!cleanEmail || !password) {
+    return { success: false, error: 'Email and administrator password are required.' };
+  }
+  if (password.length < 8) {
+    return { success: false, error: 'Administrator password must be at least 8 characters long.' };
+  }
+
+  const res = await callApiWithNetlifyFallback<{ token: string; user: any }>('/admin/claim', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: cleanEmail, password, name }),
+  });
+
+  if (res.ok && res.data?.user && res.data?.token) {
+    const user: UserProfile = {
+      id: res.data.user.id,
+      name: res.data.user.name,
+      email: res.data.user.email,
+      role: 'admin',
+      avatarInitials: res.data.user.name.slice(0, 2).toUpperCase(),
+      savedWork: [],
+      joinedAt: res.data.user.joinedAt || new Date().toISOString(),
+    };
+    saveSession(user, res.data.token);
+    return { success: true, user };
+  }
+
+  return {
+    success: false,
+    error: res.error || 'Unable to complete administrator setup.',
+  };
+}
+
+/**
+ * Server-side login with real credential validation
  */
 export async function loginWithServer(
   email: string,
@@ -180,23 +290,12 @@ export async function loginWithServer(
     return { success: false, error: 'Email and password are required.' };
   }
 
-  // 1. Try standard Express API proxy route
-  let apiRes = await requestApiJson<{ token: string; user: any }>('/api/auth/login', {
+  const apiRes = await callApiWithNetlifyFallback<{ token: string; user: any }>('/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: cleanEmail, password }),
   });
 
-  // 2. If primary route returned HTML (Netlify SPA rewrite), retry direct Netlify function URL
-  if (apiRes.isHtml || apiRes.status === 404) {
-    apiRes = await requestApiJson<{ token: string; user: any }>('/.netlify/functions/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: cleanEmail, password }),
-    });
-  }
-
-  // If server returned valid successful JSON
   if (apiRes.ok && apiRes.data?.user && apiRes.data?.token) {
     const user: UserProfile = {
       id: apiRes.data.user.id,
@@ -210,9 +309,8 @@ export async function loginWithServer(
 
     saveSession(user, apiRes.data.token);
 
-    // Background sync of user saved work
     try {
-      const workRes = await requestApiJson<{ items: UserWorkItem[] }>('/api/user/work', {
+      const workRes = await callApiWithNetlifyFallback<{ items: UserWorkItem[] }>('/user/work', {
         headers: { Authorization: `Bearer ${apiRes.data.token}` },
       });
       if (workRes.ok && Array.isArray(workRes.data?.items)) {
@@ -220,55 +318,22 @@ export async function loginWithServer(
         saveSession(user, apiRes.data.token);
       }
     } catch {
-      // Ignore background sync errors
+      // Non-blocking
     }
 
     return { success: true, user };
   }
 
-  // If server returned explicit rejection (e.g., 401 Invalid Credentials, 429 Too Many Requests)
-  if (!apiRes.isHtml && apiRes.error && apiRes.status > 0) {
-    return { success: false, error: apiRes.error };
-  }
-
-  // 3. Fallback client authentication for static hosting where serverless functions are unreachable
-  const defaultAdminEmail = 'admin@hpstools.com';
-  const defaultAdminPass = 'HarshitAdmin2026!';
-  if (cleanEmail === defaultAdminEmail && password === defaultAdminPass) {
-    const adminUser: UserProfile = {
-      id: 'usr-admin-1',
-      name: 'Harshit',
-      email: defaultAdminEmail,
-      role: 'admin',
-      avatarInitials: 'HA',
-      savedWork: [],
-      joinedAt: new Date().toISOString(),
-    };
-    saveSession(adminUser, 'hps-admin-token-' + Date.now().toString(36));
-    return { success: true, user: adminUser };
-  }
-
-  // Check local users database
-  const allUsers = getAllUsers();
-  const existingUser = allUsers.find((u) => u.email.toLowerCase() === cleanEmail);
-  if (!existingUser) {
-    return { success: false, error: 'No account found with this email. Please create an account.' };
-  }
-
-  if (existingUser.passwordHash) {
-    const hashed = await hashPasswordClient(password);
-    if (existingUser.passwordHash !== hashed) {
-      return { success: false, error: 'Invalid email or password.' };
-    }
-  }
-
-  const clientToken = 'hps-client-token-' + Date.now().toString(36);
-  saveSession(existingUser, clientToken);
-  return { success: true, user: existingUser };
+  return {
+    success: false,
+    error:
+      apiRes.error ||
+      'Authentication service is unreachable. Please verify your backend API or Netlify Functions deployment.',
+  };
 }
 
 /**
- * Real Server-side registration with safe HTML handling and Netlify function fallback
+ * Server-side registration returning strict 'user' role and HTTP 201 JSON
  */
 export async function registerWithServer(
   email: string,
@@ -281,38 +346,25 @@ export async function registerWithServer(
   if (!cleanEmail || !password) {
     return { success: false, error: 'Email and password are required.' };
   }
-
   if (!cleanEmail.includes('@') || !cleanEmail.includes('.')) {
     return { success: false, error: 'Please enter a valid email address.' };
   }
-
   if (password.length < 6) {
     return { success: false, error: 'Password must be at least 6 characters long.' };
   }
 
-  // 1. Try standard Express API proxy route
-  let apiRes = await requestApiJson<{ token: string; user: any }>('/api/auth/register', {
+  const apiRes = await callApiWithNetlifyFallback<{ token: string; user: any }>('/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: cleanEmail, name: cleanName, password }),
   });
 
-  // 2. If primary route returned HTML (Netlify SPA rewrite), retry direct Netlify function URL
-  if (apiRes.isHtml || apiRes.status === 404) {
-    apiRes = await requestApiJson<{ token: string; user: any }>('/.netlify/functions/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: cleanEmail, name: cleanName, password }),
-    });
-  }
-
-  // If server returned valid created user
   if (apiRes.ok && apiRes.data?.user && apiRes.data?.token) {
     const user: UserProfile = {
       id: apiRes.data.user.id,
       name: apiRes.data.user.name,
       email: apiRes.data.user.email,
-      role: 'user', // strictly 'user'
+      role: 'user',
       avatarInitials: apiRes.data.user.name.slice(0, 2).toUpperCase(),
       savedWork: [],
       joinedAt: apiRes.data.user.joinedAt || new Date().toISOString(),
@@ -322,59 +374,12 @@ export async function registerWithServer(
     return { success: true, user };
   }
 
-  // If server returned explicit JSON error (e.g. 409 Account Exists, 400 Bad Request, 429 Rate Limit)
-  if (!apiRes.isHtml && apiRes.error && apiRes.status > 0) {
-    return { success: false, error: apiRes.error };
-  }
-
-  // 3. Fallback client cryptographic registration for static hosting where serverless functions are unreachable
-  const allUsers = getAllUsers();
-  if (allUsers.some((u) => u.email.toLowerCase() === cleanEmail)) {
-    return { success: false, error: 'An account with this email address already exists.' };
-  }
-
-  const hashedPassword = await hashPasswordClient(password);
-  const clientUser: UserProfile = {
-    id: 'usr-' + Date.now().toString(36),
-    name: cleanName,
-    email: cleanEmail,
-    role: 'user',
-    avatarInitials: cleanName.slice(0, 2).toUpperCase(),
-    savedWork: [],
-    joinedAt: new Date().toISOString(),
-    passwordHash: hashedPassword,
+  return {
+    success: false,
+    error:
+      apiRes.error ||
+      'Registration service is unreachable. Please verify your backend API or Netlify Functions deployment.',
   };
-
-  const clientToken = 'hps-client-token-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 8);
-  saveSession(clientUser, clientToken);
-  return { success: true, user: clientUser };
-}
-
-/**
- * Client sign in helper for fallback/local workspace
- */
-export function signInUser(email: string, name?: string): UserProfile {
-  const all = getAllUsers();
-  const normalizedEmail = email.trim().toLowerCase();
-  let user = all.find((u) => u.email.toLowerCase() === normalizedEmail);
-
-  if (!user) {
-    const cleanName = name?.trim() || email.split('@')[0];
-    user = {
-      id: 'usr-' + Date.now().toString(36),
-      name: cleanName,
-      email: normalizedEmail,
-      role: 'user', // Standard user role only
-      avatarInitials: cleanName.slice(0, 2).toUpperCase(),
-      savedWork: [],
-      joinedAt: new Date().toISOString(),
-    };
-    all.push(user);
-    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(all));
-  }
-
-  saveSession(user);
-  return user;
 }
 
 export function signOutUser(): void {
@@ -396,10 +401,9 @@ export function saveUserWork(item: Omit<UserWorkItem, 'id' | 'timestamp'>): User
     };
     saveSession(updatedUser);
 
-    // Sync to server if authenticated with token
     const token = getAuthToken();
     if (token) {
-      fetch('/api/user/work', {
+      callApiWithNetlifyFallback('/user/work', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -430,17 +434,15 @@ export function deleteUserWork(workId: string): void {
 
   const token = getAuthToken();
   if (token) {
-    fetch(`/api/user/work/${encodeURIComponent(workId)}`, {
+    callApiWithNetlifyFallback(`/user/work/${encodeURIComponent(workId)}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     }).catch(() => {});
   }
 }
 
-const CLIENT_RESET_TOKENS_KEY = 'hps_client_reset_tokens';
-
 export interface PasswordStrengthResult {
-  score: number; // 0 to 4
+  score: number;
   label: 'Too Weak' | 'Weak' | 'Fair' | 'Good' | 'Strong';
   color: string;
   passed: {
@@ -484,15 +486,14 @@ export function checkPasswordStrength(password: string): PasswordStrengthResult 
 }
 
 /**
- * Request password recovery instructions without leaking whether the email exists
+ * Request password recovery email without revealing whether the email exists.
  */
 export async function requestPasswordReset(email: string): Promise<{
   success: boolean;
   message: string;
   emailConfigured?: boolean;
+  emailDelivered?: boolean;
   diagnostic?: string;
-  resetUrl?: string;
-  testToken?: string;
   error?: string;
 }> {
   const cleanEmail = email.trim().toLowerCase();
@@ -504,95 +505,39 @@ export async function requestPasswordReset(email: string): Promise<{
     };
   }
 
-  // 1. Try standard Express API proxy route
-  let apiRes = await requestApiJson<{
+  const apiRes = await callApiWithNetlifyFallback<{
     success: boolean;
     message: string;
     emailConfigured?: boolean;
+    emailDelivered?: boolean;
     diagnostic?: string;
-    resetUrl?: string;
-    testToken?: string;
-  }>('/api/auth/forgot-password', {
+  }>('/auth/forgot-password', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: cleanEmail }),
   });
-
-  // 2. If primary route returned HTML (Netlify SPA rewrite), retry direct Netlify function URL
-  if (apiRes.isHtml || apiRes.status === 404) {
-    apiRes = await requestApiJson<{
-      success: boolean;
-      message: string;
-      emailConfigured?: boolean;
-      diagnostic?: string;
-      resetUrl?: string;
-      testToken?: string;
-    }>('/.netlify/functions/api/auth/forgot-password', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: cleanEmail }),
-    });
-  }
 
   if (apiRes.ok && apiRes.data?.success) {
     return {
       success: true,
       message: apiRes.data.message,
       emailConfigured: apiRes.data.emailConfigured,
+      emailDelivered: apiRes.data.emailDelivered,
       diagnostic: apiRes.data.diagnostic,
-      resetUrl: apiRes.data.resetUrl,
-      testToken: apiRes.data.testToken,
     };
   }
 
-  if (!apiRes.isHtml && apiRes.error && apiRes.status > 0) {
-    return {
-      success: false,
-      message: '',
-      error: apiRes.error,
-    };
-  }
-
-  // 3. Fallback client-side simulated token generation for pure static hosting without functions
-  try {
-    const allUsers = getAllUsers();
-    const user = allUsers.find((u) => u.email.toLowerCase() === cleanEmail);
-    const clientToken = 'hps-rst-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 10);
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
-    const resetUrl = `${origin}/reset-password?token=${clientToken}`;
-
-    if (user) {
-      const raw = localStorage.getItem(CLIENT_RESET_TOKENS_KEY);
-      let list = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(list)) list = [];
-      list = list.filter((item: any) => item.email !== cleanEmail);
-      list.push({
-        token: clientToken,
-        email: cleanEmail,
-        expiresAt: Date.now() + 60 * 60 * 1000,
-        used: false,
-      });
-      localStorage.setItem(CLIENT_RESET_TOKENS_KEY, JSON.stringify(list));
-    }
-
-    return {
-      success: true,
-      message: 'If an account is associated with this email address, a password reset link has been sent.',
-      emailConfigured: false,
-      diagnostic: 'Client-side fallback: SMTP credentials are not configured on the server. You can use the direct reset link below.',
-      resetUrl,
-      testToken: clientToken,
-    };
-  } catch {
-    return {
-      success: true,
-      message: 'If an account is associated with this email address, a password reset link has been sent.',
-    };
-  }
+  return {
+    success: false,
+    message: '',
+    error:
+      apiRes.error ||
+      'Password reset endpoint is unreachable. Ensure the backend API / Netlify function is deployed.',
+  };
 }
 
 /**
- * Verify validity of a password reset token
+ * Verify validity of a single-use password reset token with backend
  */
 export async function verifyResetToken(token: string): Promise<{
   valid: boolean;
@@ -604,52 +549,24 @@ export async function verifyResetToken(token: string): Promise<{
     return { valid: false, error: 'Password reset token is missing.' };
   }
 
-  // 1. Try standard API proxy route
-  let apiRes = await requestApiJson<{ valid: boolean; email?: string; error?: string }>(
-    `/api/auth/verify-reset-token?token=${encodeURIComponent(cleanToken)}`
+  const apiRes = await callApiWithNetlifyFallback<{ valid: boolean; email?: string; error?: string }>(
+    `/auth/verify-reset-token?token=${encodeURIComponent(cleanToken)}`
   );
-
-  // 2. Retry direct Netlify function URL if needed
-  if (apiRes.isHtml || apiRes.status === 404) {
-    apiRes = await requestApiJson<{ valid: boolean; email?: string; error?: string }>(
-      `/.netlify/functions/api/auth/verify-reset-token?token=${encodeURIComponent(cleanToken)}`
-    );
-  }
 
   if (apiRes.ok && apiRes.data?.valid) {
     return { valid: true, email: apiRes.data.email };
   }
 
-  if (!apiRes.isHtml && apiRes.error && apiRes.status > 0) {
-    return { valid: false, error: apiRes.error };
-  }
-
-  // 3. Client storage fallback
-  try {
-    const raw = localStorage.getItem(CLIENT_RESET_TOKENS_KEY);
-    if (raw) {
-      const list = JSON.parse(raw);
-      if (Array.isArray(list)) {
-        const item = list.find((t: any) => t.token === cleanToken);
-        if (item && !item.used && Date.now() < item.expiresAt) {
-          const [local, domain] = item.email.split('@');
-          const masked = `${local[0]}***@${domain || 'example.com'}`;
-          return { valid: true, email: masked };
-        }
-      }
-    }
-  } catch {
-    // Fallback error
-  }
-
   return {
     valid: false,
-    error: 'Password reset link is invalid, expired, or has already been used. Please request a new link.',
+    error:
+      apiRes.error ||
+      'Password reset link is invalid, expired, or has already been used. Please request a new link.',
   };
 }
 
 /**
- * Reset password with token
+ * Reset password with single-use token on server
  */
 export async function resetPasswordWithToken(
   token: string,
@@ -659,70 +576,30 @@ export async function resetPasswordWithToken(
   if (!cleanToken || !newPassword) {
     return { success: false, error: 'Reset token and new password are required.' };
   }
-
   if (newPassword.length < 6) {
     return { success: false, error: 'New password must be at least 6 characters long.' };
   }
 
-  // 1. Try standard API route
-  let apiRes = await requestApiJson<{ success: boolean; message?: string; error?: string }>('/api/auth/reset-password', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token: cleanToken, newPassword }),
-  });
-
-  // 2. Retry direct Netlify function URL
-  if (apiRes.isHtml || apiRes.status === 404) {
-    apiRes = await requestApiJson<{ success: boolean; message?: string; error?: string }>('/.netlify/functions/api/auth/reset-password', {
+  const apiRes = await callApiWithNetlifyFallback<{ success: boolean; message?: string; error?: string }>(
+    '/auth/reset-password',
+    {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token: cleanToken, newPassword }),
-    });
-  }
+    }
+  );
 
   if (apiRes.ok && apiRes.data?.success) {
-    // Also update any client database cache for this user if matching
     return {
       success: true,
-      message: apiRes.data.message || 'Password has been successfully updated.',
+      message: apiRes.data.message || 'Your password has been successfully updated.',
     };
-  }
-
-  if (!apiRes.isHtml && apiRes.error && apiRes.status > 0) {
-    return { success: false, error: apiRes.error };
-  }
-
-  // 3. Client storage fallback
-  try {
-    const raw = localStorage.getItem(CLIENT_RESET_TOKENS_KEY);
-    if (raw) {
-      const list = JSON.parse(raw);
-      if (Array.isArray(list)) {
-        const item = list.find((t: any) => t.token === cleanToken);
-        if (item && !item.used && Date.now() < item.expiresAt) {
-          const allUsers = getAllUsers();
-          const user = allUsers.find((u) => u.email.toLowerCase() === item.email.toLowerCase());
-          if (user) {
-            user.passwordHash = await hashPasswordClient(newPassword);
-            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(allUsers));
-          }
-
-          item.used = true;
-          localStorage.setItem(CLIENT_RESET_TOKENS_KEY, JSON.stringify(list.filter((t: any) => t.token !== cleanToken)));
-
-          return {
-            success: true,
-            message: 'Your password has been successfully reset. You may now sign in with your new password.',
-          };
-        }
-      }
-    }
-  } catch {
-    // Fallback
   }
 
   return {
     success: false,
-    error: 'Password reset link is invalid, expired, or has already been used.',
+    error:
+      apiRes.error ||
+      'Password reset link is invalid, expired, or has already been used.',
   };
 }

@@ -1,36 +1,36 @@
 # HPS Tools — Local Setup & Development Guide
 
-This guide walks you through setting up and running **HPS Tools** on your local machine for rapid development and testing.
+This guide walks through setting up, configuring, testing, and running **HPS Tools** locally using Node.js and Express + Vite.
 
 ---
 
 ## 1. Prerequisites
 
-- **Node.js**: v18.0.0 or higher (v20+ or v22+ LTS recommended)
-- **Package Manager**: `npm` (v9+), `pnpm`, or `bun`
-- **Modern Browser**: Chrome, Edge, Safari, or Firefox (supporting modern Canvas and WebAssembly APIs)
+- **Node.js**: v20.0.0 or higher (v22+ LTS recommended)
+- **Package Manager**: `npm` (v9+) or `bun`
+- **Modern Browser**: Chrome, Edge, Safari, or Firefox supporting HTML5 Canvas, Web Crypto API, and ES2022 modules
 
 ---
 
 ## 2. Quickstart Installation
 
-1. Clone or download your repository:
-   ```bash
-   git clone <YOUR_REPOSITORY_URL>
-   cd hpstools
-   ```
-
-2. Install dependencies:
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-3. Launch the development server:
+2. Configure environment variables:
+   Copy `.env.example` to `.env` and populate only the server secrets you need (never commit `.env` to version control):
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Launch the development server (`Express` + `Vite` middleware on port `3000`):
    ```bash
    npm run dev
    ```
 
-4. Open your browser and navigate to:
+4. Open in your browser:
    ```text
    http://localhost:3000
    ```
@@ -41,56 +41,66 @@ This guide walks you through setting up and running **HPS Tools** on your local 
 
 | Command | Action | Description |
 | :--- | :--- | :--- |
-| `npm run dev` | Launch Dev Server | Starts the Express server (`server.ts`) with Vite middlewares mounted at `http://localhost:3000`. |
-| `npm run build` | Production Build | Runs Vite production bundler to compile optimized static assets into the `dist/` folder. |
-| `npm run preview`| Preview Build | Spawns a local static server to preview the built `dist/` directory. |
-| `npm test` | Run Test Suites | Executes all automated unit and integration tests under `tests/**/*.test.ts` via `tsx --test`. |
-| `npm run lint` | Type Check | Validates TypeScript types across the entire project with `tsc --noEmit`. |
-| `npm run clean` | Clean Artifacts | Deletes the `dist/` directory to ensure a fresh compilation state. |
+| `npm run dev` | Launch Dev Server | Starts `server.ts` with Vite SPA middleware on port `3000`. |
+| `npm start` | Start Server | Runs `tsx server.ts` (serves static `dist/` when `NODE_ENV=production`). |
+| `npm run build` | Production Build | Bundles optimized frontend assets and worker bundles into `dist/`. |
+| `npm run preview` | Preview Build | Serves the compiled `dist/` directory locally via Vite preview. |
+| `npm test` | Run Test Suite | Executes all 28 automated unit & integration tests under `tests/**/*.test.ts`. |
+| `npm run lint` | Type Check | Runs strict TypeScript validation across the repository via `tsc --noEmit`. |
+| `npm run clean` | Clean Build | Removes the `dist/` build directory. |
 
 ---
 
-## 4. Environment Variables
+## 4. Environment Variables (Server-Side Only)
 
-Create a `.env` file in the project root if you want to override default server settings (see `.env.example`):
+All credentials live strictly in server environment variables (or hosting Secrets UI) and are never bundled into frontend JavaScript:
 
 ```bash
-# Optional: Port for local server (defaults to 3000)
-PORT=3000
+# Gemini API key used by server.ts (/api/ai/chat)
+GEMINI_API_KEY=""
 
-# Optional: Master Admin Email for website control panel
+# Public base URL for the hosted application
+APP_URL=""
+
+# Secret used to sign HMAC-SHA256 bearer session tokens (32+ random characters recommended)
+SESSION_SECRET=""
+
+# Optional pre-seeded Owner Administrator credentials for /admin
+# If ADMIN_PASSWORD is omitted, visit /admin once on startup to complete one-time owner claim setup.
 ADMIN_EMAIL="admin@hpstools.com"
+ADMIN_PASSWORD=""
 
-# Optional: Master Admin Password for /admin access
-ADMIN_PASSWORD="HarshitAdmin2026!"
-
-# Optional: Cryptographic secret used for signing session tokens
-SESSION_SECRET="your-secure-random-hmac-secret-key"
+# Gmail SMTP configuration for real Forgot Password / Reset Password emails
+# Generate a Google Account App Password at: https://myaccount.google.com/apppasswords
+SMTP_HOST="smtp.gmail.com"
+SMTP_PORT="587"
+SMTP_SECURE="false"
+SMTP_USER="your-gmail-address@gmail.com"
+SMTP_PASS="your-16-char-gmail-app-password"
+SMTP_FROM="HPS Tools Security <your-gmail-address@gmail.com>"
 ```
+
+> **Owner Admin Access Note:** No default password is ever shipped in source code. Configure `ADMIN_EMAIL` and `ADMIN_PASSWORD` in your environment variables before deployment, or visit `/admin` directly in your browser to run the one-time owner setup flow when unconfigured.
 
 ---
 
 ## 5. Running Automated Tests
 
-Run the test runner to verify calculation algorithms, unit conversions, and structural integrity:
+Execute the automated test suite and pure utility verification suite:
 
 ```bash
-npm test
+npm test && npx tsx --test src/utils/tools.test.ts
 ```
 
-Expected output:
+Verified summary output:
 ```text
-✔ Calculator Logic: handles standard arithmetic, operator precedence, and parentheses
-✔ Calculator Logic: handles division by zero safely
-✔ Loan Calculator: standard 30-year fixed loan calculation
-✔ Date of Birth Calculator: exact age and milestone calculation
-✔ Password Generator: length and character constraint validation
-✔ Word Counter: calculates live word, character, sentence, and paragraph counts
-✔ Unit Converter: converts length, temperature, speed, area, and volume correctly
-✔ Tools Registry: contains exactly 21 tools with valid paths and descriptions
-✔ App Structure Integrity: verifies all core service directories and modules exist
-ℹ tests 9
-ℹ suites 0
-ℹ pass 9
-ℹ fail 0
+# tests 28 (tests/**/*.test.ts: App structure, 22-tool registry, Help Desk, Background Colour presets,
+#           DOCX/PPTX XML parsers, Netlify API auth/RBAC/forgot-password, Safe JSON HTML detection,
+#           scrypt & security hygiene checks)
+# pass 28
+# fail 0
+
+# tests 6  (src/utils/tools.test.ts: Calculator, Loan, DOB, Password, Word Counter, Unit Converter)
+# pass 6
+# fail 0
 ```

@@ -5,6 +5,7 @@ import {
   loginWithServer,
   registerWithServer,
   requestPasswordReset,
+  checkPasswordStrength,
   signOutUser,
 } from '../../services/auth/authService';
 
@@ -30,17 +31,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [forgotResult, setForgotResult] = useState<{
     message: string;
     diagnostic?: string;
-    resetUrl?: string;
     emailConfigured?: boolean;
   } | null>(null);
 
   if (!isOpen) return null;
 
+  const isSignUp = viewMode === 'signup';
+  const strength = isSignUp && password ? checkPasswordStrength(password) : null;
+
+  const switchMode = (nextMode: 'signin' | 'signup' | 'forgot-password') => {
+    setViewMode(nextMode);
+    setErrorMessage('');
+    setForgotResult(null);
+  };
+
   const handleForgotPasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
+    setForgotResult(null);
+
     if (!email.trim()) {
-      setErrorMessage('Please enter your email address.');
+      setErrorMessage('Please enter your registered email address.');
       return;
     }
 
@@ -51,11 +62,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         setForgotResult({
           message: res.message,
           diagnostic: res.diagnostic,
-          resetUrl: res.resetUrl,
           emailConfigured: res.emailConfigured,
         });
       } else {
-        setErrorMessage(res.error || 'Failed to send reset link.');
+        setErrorMessage(res.error || 'Failed to process password reset request.');
       }
     } finally {
       setLoading(false);
@@ -72,10 +82,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
     setLoading(true);
     try {
-      if (viewMode === 'signup') {
+      if (isSignUp) {
         const res = await registerWithServer(email, name, password);
         if (res.success && res.user) {
           onUserChanged(res.user);
+          setViewMode('signin');
+          setPassword('');
+          setErrorMessage('');
           onClose();
         } else {
           setErrorMessage(res.error || 'Failed to create account.');
@@ -84,6 +97,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         const res = await loginWithServer(email, password);
         if (res.success && res.user) {
           onUserChanged(res.user);
+          setViewMode('signin');
+          setPassword('');
+          setErrorMessage('');
           onClose();
         } else {
           setErrorMessage(res.error || 'Invalid email or password.');
@@ -97,8 +113,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleSignOut = () => {
     signOutUser();
     onUserChanged(null);
+    setViewMode('signin');
+    setPassword('');
+    setErrorMessage('');
     onClose();
   };
+
+  const modalTitle = currentUser
+    ? 'harshit.hub Account'
+    : viewMode === 'forgot-password'
+    ? 'Recover Your Password'
+    : isSignUp
+    ? 'Create harshit.hub Account'
+    : 'Sign In to harshit.hub';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
@@ -109,17 +136,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         aria-labelledby="auth-modal-title"
       >
         {/* Header */}
-        <div className="p-6 border-b border-hps-border flex items-center justify-between">
+        <div className="p-5 sm:p-6 border-b border-hps-border flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-hps-primary/10 text-hps-primary">
-              <Icon name="UserCheck" size={20} />
+            <div className="p-2.5 rounded-xl bg-hps-primary/10 text-hps-primary shrink-0">
+              <Icon name={viewMode === 'forgot-password' ? 'KeyRound' : 'UserCheck'} size={20} />
             </div>
             <div>
               <h2 id="auth-modal-title" className="text-base font-bold">
-                {currentUser ? 'harshit.hub Account' : isSignUp ? 'Create harshit.hub Account' : 'Sign In to harshit.hub'}
+                {modalTitle}
               </h2>
               <p className="text-xs text-hps-muted">
-                Save and sync calculations, passwords, and custom notes
+                {viewMode === 'forgot-password'
+                  ? 'Receive a single-use password reset link via email'
+                  : 'Save and sync calculations, passwords, and notes'}
               </p>
             </div>
           </div>
@@ -133,7 +162,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-5">
+        <div className="p-5 sm:p-6 space-y-5">
           {currentUser ? (
             <div className="space-y-4 text-center">
               <div className="w-16 h-16 rounded-full bg-hps-primary text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-md">
@@ -170,6 +199,62 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </button>
               </div>
             </div>
+          ) : viewMode === 'forgot-password' ? (
+            <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
+              {errorMessage && (
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-600 dark:text-rose-400 font-medium">
+                  {errorMessage}
+                </div>
+              )}
+
+              {forgotResult && (
+                <div className="space-y-3">
+                  <div
+                    className={`p-3.5 rounded-xl border text-xs leading-relaxed ${
+                      forgotResult.emailConfigured
+                        ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-200'
+                    }`}
+                  >
+                    <p className="font-bold">{forgotResult.message}</p>
+                    {forgotResult.diagnostic && (
+                      <p className="mt-1.5 text-[11px] opacity-90">{forgotResult.diagnostic}</p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-hps-text block">Registered Email Address</label>
+                <input
+                  type="email"
+                  required
+                  placeholder="name@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-2.5 rounded-xl border border-hps-border bg-hps-bg text-xs text-hps-text focus:outline-hidden focus:ring-2 focus:ring-hps-primary/30"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 rounded-xl text-xs font-bold text-white shadow-xs cursor-pointer hover:opacity-95 transition-opacity disabled:opacity-50"
+                style={{ backgroundColor: 'var(--hps-primary)' }}
+              >
+                {loading ? 'Sending Reset Link...' : 'Send Password Reset Link'}
+              </button>
+
+              <div className="pt-1 text-center">
+                <button
+                  type="button"
+                  onClick={() => switchMode('signin')}
+                  className="text-xs text-hps-primary hover:underline font-semibold"
+                >
+                  Back to Sign In
+                </button>
+              </div>
+            </form>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {errorMessage && (
@@ -214,6 +299,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-hps-border bg-hps-bg text-xs text-hps-text focus:outline-hidden focus:ring-2 focus:ring-hps-primary/30"
                 />
+                {!isSignUp && (
+                  <div className="flex justify-end pt-1">
+                    <button
+                      type="button"
+                      onClick={() => switchMode('forgot-password')}
+                      className="text-xs text-hps-primary hover:underline font-semibold cursor-pointer"
+                    >
+                      Forgot Password?
+                    </button>
+                  </div>
+                )}
+                {strength && (
+                  <div className="pt-1 flex items-center justify-between text-[11px]">
+                    <span className="text-hps-muted">Password strength:</span>
+                    <span className={`font-bold ${strength.color}`}>{strength.label}</span>
+                  </div>
+                )}
               </div>
 
               <button
@@ -232,10 +334,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <div className="pt-2 text-center">
                 <button
                   type="button"
-                  onClick={() => {
-                    setIsSignUp(!isSignUp);
-                    setErrorMessage('');
-                  }}
+                  onClick={() => switchMode(isSignUp ? 'signin' : 'signup')}
                   className="text-xs text-hps-primary hover:underline font-semibold"
                 >
                   {isSignUp

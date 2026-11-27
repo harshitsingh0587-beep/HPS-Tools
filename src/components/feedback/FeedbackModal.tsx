@@ -16,30 +16,46 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   const [rating, setRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [userName, setUserName] = useState<string>(defaultUserName || 'harshit.hub');
-  const [userEmail, setUserEmail] = useState<string>('');
+  const [userEmail] = useState<string>('');
   const [category, setCategory] = useState<FeedbackItem['category']>('General');
   const [comment, setComment] = useState<string>('');
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const [submitted, setSubmitted] = useState<boolean>(false);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!comment.trim()) return;
+    setErrorMessage('');
+    if (!comment.trim()) {
+      setErrorMessage('Please enter your feedback comment before submitting.');
+      return;
+    }
 
-    submitFeedback({
-      userName: userName.trim() || 'harshit.hub User',
-      userEmail: userEmail.trim() || 'guest@harshit.hub',
-      rating,
-      category,
-      comment: comment.trim(),
-    });
+    setSubmitting(true);
+    try {
+      const res = await submitFeedback({
+        userName: userName.trim() || 'Guest User',
+        userEmail: userEmail.trim() || 'Not provided',
+        rating,
+        category,
+        comment: comment.trim(),
+      });
 
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      onClose();
-    }, 2000);
+      if (res.success) {
+        setSubmitted(true);
+        setComment('');
+        setTimeout(() => {
+          setSubmitted(false);
+          onClose();
+        }, 1800);
+      } else {
+        setErrorMessage(res.error || 'Could not save your feedback.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -51,7 +67,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         aria-labelledby="feedback-modal-title"
       >
         {/* Header */}
-        <div className="p-6 border-b border-hps-border flex items-center justify-between">
+        <div className="p-5 sm:p-6 border-b border-hps-border flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500">
               <Icon name="Star" size={22} className="fill-amber-500" />
@@ -75,7 +91,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-5 sm:p-6">
           {submitted ? (
             <div className="py-8 text-center space-y-3">
               <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
@@ -83,11 +99,17 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               </div>
               <h3 className="text-base font-bold text-hps-text">Thank You for Your Feedback!</h3>
               <p className="text-xs text-hps-muted">
-                Your rating and suggestions have been logged for the admin team at harshit.hub.
+                Your rating and suggestions have been submitted to the site administrator.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {errorMessage && (
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs font-medium text-rose-600 dark:text-rose-400">
+                  {errorMessage}
+                </div>
+              )}
+
               {/* Star Rating Selector */}
               <div className="text-center space-y-1.5 p-3 rounded-xl bg-hps-bg border border-hps-border">
                 <span className="text-xs font-bold text-hps-text block">Overall Rating</span>
@@ -129,13 +151,13 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               {/* Name & Category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-hps-text block">Your Name / Sign Name</label>
+                  <label className="text-xs font-bold text-hps-text block">Your Name</label>
                   <input
                     type="text"
                     required
                     value={userName}
                     onChange={(e) => setUserName(e.target.value)}
-                    placeholder="e.g. harshit.hub or your name"
+                    placeholder="e.g. Alex or your name"
                     className="w-full p-2.5 rounded-xl border border-hps-border bg-hps-bg text-xs text-hps-text focus:outline-hidden focus:ring-2 focus:ring-hps-primary/30"
                   />
                 </div>
@@ -164,7 +186,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                   rows={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Tell us what you love or what new tools you would like added to HPS Tools..."
+                  placeholder="Tell us what works well or what new features you would like added..."
                   className="w-full p-3 rounded-xl border border-hps-border bg-hps-bg text-xs text-hps-text focus:outline-hidden focus:ring-2 focus:ring-hps-primary/30 leading-relaxed"
                 />
               </div>
@@ -179,10 +201,11 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold rounded-xl text-white shadow-xs cursor-pointer hover:opacity-95"
+                  disabled={submitting}
+                  className="px-5 py-2 text-xs font-bold rounded-xl text-white shadow-xs cursor-pointer hover:opacity-95 disabled:opacity-50"
                   style={{ backgroundColor: 'var(--hps-primary)' }}
                 >
-                  Submit Feedback
+                  {submitting ? 'Submitting...' : 'Submit Feedback'}
                 </button>
               </div>
             </form>

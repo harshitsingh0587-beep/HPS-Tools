@@ -24,6 +24,7 @@ import { AboutPage } from './pages/AboutPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 
 // Tools
 import { CalculatorTool } from './tools/calculator/CalculatorTool';
@@ -109,6 +110,15 @@ export default function App() {
           onNavigate={handleNavigate}
           currentUser={currentUser}
           onAdminAuthenticated={(user) => setCurrentUser(user)}
+        />
+      );
+    }
+
+    if (path === '/reset-password') {
+      return (
+        <ResetPasswordPage
+          onNavigate={handleNavigate}
+          onOpenAuth={() => setIsAuthModalOpen(true)}
         />
       );
     }

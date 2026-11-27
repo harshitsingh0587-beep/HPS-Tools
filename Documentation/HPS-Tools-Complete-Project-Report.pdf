@@ -1,0 +1,4352 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 3549
+>>
+stream
+0.200025 w
+0 G
+0.08 0.17 0.31 rg
+0. 841.8899999999999864 595.2799999999999727 -250. re
+f
+0.01 0.52 0.78 rg
+0. 591.8899999999999864 595.2799999999999727 -6. re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.49 0.827 0.988 rg
+52. 746.8899999999999864 Td
+(COMPREHENSIVE PROJECT DOCUMENTATION & VERIFICATION AUDIT) Tj
+ET
+BT
+/F2 30 Tf
+34.5 TL
+1. g
+52. 696.8899999999999864 Td
+(HPS Tools) Tj
+ET
+BT
+/F1 14 Tf
+16.0999999999999979 TL
+0.886 0.91 0.941 rg
+52. 663.8899999999999864 Td
+(Simple Tools. One Place. - 24-Chapter Architecture, Security & Testing Report) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+60. 541.8899999999999864 m
+535.2799999999999727 541.8899999999999864 l
+539.6982779986462901 541.8899999999999864 543.2799999999999727 538.3082779986464175 543.2799999999999727 533.8899999999999864 c
+543.2799999999999727 319.8899999999999864 l
+543.2799999999999727 315.4717220013536689 538.8617220013536553 311.8899999999999864 535.2799999999999727 311.8899999999999864 c
+60. 311.8899999999999864 l
+55.5817220013536542 311.8899999999999864 52. 316.3082779986463038 52. 319.8899999999999864 c
+52. 533.8899999999999864 l
+52. 538.3082779986464175 56.4182779986463458 541.8899999999999864 60. 541.8899999999999864 c
+h
+B
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 509.8899999999999864 Td
+(Project Name:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 509.8899999999999864 Td
+(HPS Tools \(Simple Tools. One Place.\)) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 485.8899999999999864 Td
+(Creator / Brand:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 485.8899999999999864 Td
+(Harshit \(harshit.hub\)) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 461.8899999999999864 Td
+(Tool Suite Size:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 461.8899999999999864 Td
+(22 Client-Side Tools + Interactive AI Assistant & Help Desk) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 437.8899999999999864 Td
+(Frontend Stack:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 437.8899999999999864 Td
+(React 19, TypeScript 7, Tailwind CSS v4, Vite 8, Lucide Icons) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 413.8899999999999864 Td
+(Backend Stack:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 413.8899999999999864 Td
+(Node.js, Express 4, Netlify Serverless Functions, Nodemailer, @google/genai) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 389.8899999999999864 Td
+(Core Engines:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 389.8899999999999864 Td
+(HTML5 Canvas, Web Crypto API, pdfjs-dist, jsPDF, pdf-lib, docx, pptxgenjs, JSZip) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 365.8899999999999864 Td
+(Security Model:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 365.8899999999999864 Td
+(Salted scrypt hashes, HMAC-SHA256 memory tokens, Owner RBAC, Rate Limiting) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.078 0.169 0.314 rg
+70. 341.8899999999999864 Td
+(Verification Status:) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.2 0.255 0.333 rg
+202. 341.8899999999999864 Td
+(28+6 Automated Tests Pass | 22 Tools Verified in Chromium | 26 Mobile Routes Clean) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.392 0.455 0.545 rg
+52. 251.8899999999999864 Td
+(Compiled from verified repository source code, live HTTP API checks, headless Chromium browser runs, and) Tj
+T* (Node.js automated test suites.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 8364
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F2 16 Tf
+18.3999999999999986 TL
+0.078 0.169 0.314 rg
+52. 777.8899999999999864 Td
+(Table of Contents \(Chapters 1 - 24\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 751.8899999999999864 Td
+(Chapter 1: Project Title and Introduction) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 751.8899999999999864 Td
+(3) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 746.8899999999999864 m
+543.2799999999999727 746.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 728.8899999999999864 Td
+(Chapter 2: Project Overview and Objectives) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 728.8899999999999864 Td
+(3) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 723.8899999999999864 m
+543.2799999999999727 723.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 705.8899999999999864 Td
+(Chapter 3: Purpose and Main Features) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 705.8899999999999864 Td
+(3) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 700.8899999999999864 m
+543.2799999999999727 700.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 682.8899999999999864 Td
+(Chapter 4: Technologies and Programming Languages Used) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 682.8899999999999864 Td
+(3) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 677.8899999999999864 m
+543.2799999999999727 677.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 659.8899999999999864 Td
+(Chapter 5: Frontend Technologies and Frameworks) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 659.8899999999999864 Td
+(4) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 654.8899999999999864 m
+543.2799999999999727 654.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 636.8899999999999864 Td
+(Chapter 6: Backend Technologies and Architecture) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 636.8899999999999864 Td
+(4) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 631.8899999999999864 m
+543.2799999999999727 631.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 613.8899999999999864 Td
+(Chapter 7: Database and Data Storage) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 613.8899999999999864 Td
+(4) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 608.8899999999999864 m
+543.2799999999999727 608.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 590.8899999999999864 Td
+(Chapter 8: APIs, Libraries and External Packages) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 590.8899999999999864 Td
+(4) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 585.8899999999999864 m
+543.2799999999999727 585.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 567.8899999999999864 Td
+(Chapter 9: Authentication and User Registration System) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 567.8899999999999864 Td
+(5) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 562.8899999999999864 m
+543.2799999999999727 562.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 544.8899999999999864 Td
+(Chapter 10: Login, Logout and Forgot Password System) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 544.8899999999999864 Td
+(5) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 539.8899999999999864 m
+543.2799999999999727 539.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 521.8899999999999864 Td
+(Chapter 11: Gmail SMTP and Email Configuration) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 521.8899999999999864 Td
+(5) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 516.8899999999999864 m
+543.2799999999999727 516.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 498.8899999999999864 Td
+(Chapter 12: Admin Dashboard and Security) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 498.8899999999999864 Td
+(6) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 493.8899999999999864 m
+543.2799999999999727 493.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 475.8899999999999864 Td
+(Chapter 13: User Feedback and Rating System) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 475.8899999999999864 Td
+(6) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 470.8899999999999864 m
+543.2799999999999727 470.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 452.8899999999999864 Td
+(Chapter 14: Complete List of Website Tools and Their Functions) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+537.7799999999999727 452.8899999999999864 Td
+(6) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 447.8899999999999864 m
+543.2799999999999727 447.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 429.8899999999999864 Td
+(Chapter 15: Image Background Colour Changer) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 429.8899999999999864 Td
+(12) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 424.8899999999999864 m
+543.2799999999999727 424.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 406.8899999999999864 Td
+(Chapter 16: File Uploading and Conversion System) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 406.8899999999999864 Td
+(13) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 401.8899999999999864 m
+543.2799999999999727 401.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 383.8899999999999864 Td
+(Chapter 17: Website Folder and Source Code Structure) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 383.8899999999999864 Td
+(13) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 378.8899999999999864 m
+543.2799999999999727 378.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 360.8899999999999864 Td
+(Chapter 18: Mobile Responsive Design) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 360.8899999999999864 Td
+(13) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 355.8899999999999864 m
+543.2799999999999727 355.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 337.8899999999999864 Td
+(Chapter 19: Website Privacy and Security Features) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 337.8899999999999864 Td
+(13) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 332.8899999999999864 m
+543.2799999999999727 332.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 314.8899999999999864 Td
+(Chapter 20: Netlify Hosting and Deployment Configuration) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 314.8899999999999864 Td
+(14) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 309.8899999999999864 m
+543.2799999999999727 309.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 291.8899999999999864 Td
+(Chapter 21: Testing Methods and Testing Results) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 291.8899999999999864 Td
+(14) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 286.8899999999999864 m
+543.2799999999999727 286.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 268.8899999999999864 Td
+(Chapter 22: Known Issues and Their Solutions) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 268.8899999999999864 Td
+(14) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 263.8899999999999864 m
+543.2799999999999727 263.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 245.8899999999999864 Td
+(Chapter 23: Future Improvements) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 245.8899999999999864 Td
+(15) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 240.8899999999999864 m
+543.2799999999999727 240.8899999999999864 l
+S
+BT
+/F1 10 Tf
+11.5 TL
+0.2 0.255 0.333 rg
+52. 222.8899999999999864 Td
+(Chapter 24: Conclusion) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.008 0.518 0.78 rg
+532.2799999999999727 222.8899999999999864 Td
+(15) Tj
+ET
+0.8 0.84 0.88 RG
+0.3 w
+52. 217.8899999999999864 m
+543.2799999999999727 217.8899999999999864 l
+S
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 2 of 15) Tj
+ET
+endstream
+endobj
+7 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 8 0 R
+>>
+endobj
+8 0 obj
+<<
+/Length 6158
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+0.08 0.17 0.31 rg
+52. 775.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 762.8899999999999864 Td
+(Chapter 1: Project Title and Introduction) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 733.8899999999999864 Td
+(HPS Tools \("Simple Tools. One Place."\) is a comprehensive, privacy-conscious web utility suite bringing 22) Tj
+T* (everyday calculators, financial planners, biometric photo editors, background colour editors, and document/image) Tj
+T* (converters into a single unified interface. Unlike ad-heavy single-purpose converter sites that upload sensitive) Tj
+T* (personal documents to third-party servers, HPS Tools performs all 22 core utility operations locally inside the) Tj
+T* (user's browser while reserving lightweight server APIs strictly for optional user accounts, password recovery,) Tj
+T* (feedback collection, owner administration, and AI assistant queries.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 639.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 626.8899999999999864 Td
+(Chapter 2: Project Overview and Objectives) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 597.8899999999999864 Td
+(The primary objectives governing the engineering, security hardening, and UI/UX refinement of HPS Tools are:) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 581.3899999999999864 Td
+(1. Unified Workspace: Provide 22 reliable, zero-clutter tools reachable within two clicks from the homepage) Tj
+T* (search bar, category filters, or navigation drawer.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 551.3899999999999864 Td
+(2. Client-Side File Privacy: Process images, PDFs, Microsoft Word \(.docx\) files, and PowerPoint \(.pptx\)) Tj
+T* (presentations strictly inside browser memory via HTML5 Canvas and JavaScript document engines.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 521.3899999999999864 Td
+(3. Responsive Accessibility: Deliver a compact, touch-friendly layout with zero horizontal overflow across mobile) Tj
+T* (phones \(390x844\), tablets \(768x1024\), and desktop monitors \(1440x900\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 491.3899999999999864 Td
+(4. Defense-in-Depth Security: Enforce cryptographic password hashing \(scrypt\), signed bearer tokens) Tj
+T* (\(HMAC-SHA256\), memory-only token retention on clients, rate limiting, owner-only /admin authorization, and) Tj
+T* (safe HTML/JSON parsing.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 447.8899999999999864 Td
+(5. Dual Deployment Readiness: Support seamless execution both on Express + Vite \(server.ts\) and on Netlify) Tj
+T* (CDN + Serverless Functions \(netlify/functions/api.ts\).) Tj
+ET
+0.08 0.17 0.31 rg
+52. 407.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 394.8899999999999864 Td
+(Chapter 3: Purpose and Main Features) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 365.8899999999999864 Td
+(* 22 Integrated Utilities: Calculators, password generator, word counter, unit converter, DOB calculator,) Tj
+T* (loan/mortgage planner, biometric passport photo maker, precision image resizer, image background colour) Tj
+T* (changer, and 13 document/image converter tools \(Convert All hub + 12 dedicated converters\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 322.3899999999999864 Td
+(* AI Assistant & Help Desk Drawer: Floating/header AI assistant powered server-side by @google/genai \(with) Tj
+T* (deterministic smart offline fallback\), paired with a structured interactive Help Desk knowledge base) Tj
+T* (\(HelpDeskKnowledgeBase.tsx\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 278.8899999999999864 Td
+(Dynamic Appearance System: Six color presets plus Light/Dark themes applied instantaneously via CSS) Tj
+T* (custom properties \(--hps-\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 248.8899999999999864 Td
+(* Optional Personal Workspace & Accounts: Registered users can save calculations/notes, recover passwords) Tj
+T* (securely via email reset tokens, and submit real product feedback.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 218.8899999999999864 Td
+(* Private Owner Admin Portal \(/admin\): Unlinked from public navigation/footer menus and gated behind) Tj
+T* (server-side role verification for reviewing user feedback and publishing optional announcement banners.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 178.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 165.8899999999999864 Td
+(Chapter 4: Technologies and Programming Languages Used) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 136.8899999999999864 Td
+(* TypeScript \(^7.0.2\): End-to-end static typing across React components, pure calculation algorithms, browser) Tj
+T* (conversion services, Express backend, and Netlify serverless handlers.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 106.8899999999999864 Td
+(* TSX / JSX \(React ^19.0.1\): Declarative component rendering and state management.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 90.3899999999999864 Td
+(* HTML5 & CSS3 \(Tailwind CSS ^4.3.3\): Responsive layout grids, CSS custom property theming, Canvas 2D) Tj
+T* (pixel processing, and File/Blob APIs.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 3 of 15) Tj
+ET
+endstream
+endobj
+9 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 10 0 R
+>>
+endobj
+10 0 obj
+<<
+/Length 6661
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 777.8899999999999864 Td
+(* Node.js \(v22+ LTS\) & Express \(^4.21.2\): Backend REST API server, cryptographic utilities \(node:crypto\),) Tj
+T* (SMTP mailing \(nodemailer\), and production static asset hosting.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 737.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 724.8899999999999864 Td
+(Chapter 5: Frontend Technologies and Frameworks) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 695.8899999999999864 Td
+(* React 19 + React DOM \(^19.0.1\): SPA state management using lightweight history pushState routing) Tj
+T* (\(src/App.tsx\) and modular workspace shells \(WorkspaceShell.tsx\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 665.8899999999999864 Td
+(* Vite \(^8.3.0\) + @vitejs/plugin-react \(^6.1.1\): Fast bundling, optimized ESM worker emission) Tj
+T* (\(pdf.worker.min.mjs\), and middleware integration during development.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 635.8899999999999864 Td
+(* Tailwind CSS v4 \(^4.3.3 + @tailwindcss/vite\): Utility-first responsive styling with mobile-first breakpoints \(sm:,) Tj
+T* (md:, lg:\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 605.8899999999999864 Td
+(* Lucide React \(^0.546.0\) & Motion \(^12.23.24\): Crisp vector iconography wrapped via) Tj
+T* (src/components/common/Icon.tsx and smooth UI transitions.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 565.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 552.8899999999999864 Td
+(Chapter 6: Backend Technologies and Architecture) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 523.8899999999999864 Td
+(HPS Tools maintains feature-identical API parity across two deployment runtimes:) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 507.3899999999999864 Td
+(1. server.ts \(Express + Vite\): Serves /api/* REST routes, mounts Vite dev middleware when NODE_ENV !==) Tj
+T* ('production' \(DISABLE_HMR=true supported\), and serves static dist/ in Node production on port 3000.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 477.3899999999999864 Td
+(2. netlify/functions/api.ts: Serverless Lambda-compatible handler targeted automatically by Netlify /api/*) Tj
+T* (redirects \(netlify.toml and public/_redirects\). Uses cors origin allowlisting, safe JSON body parsing, per-IP rate) Tj
+T* (limiting, and /tmp/hps_store.json warm-container persistence.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 423.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 410.8899999999999864 Td
+(Chapter 7: Database and Data Storage) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 381.8899999999999864 Td
+(* Tool Processing Data: Ephemeral in-browser memory \(Blob, ImageData, ArrayBuffer\). Never written to server) Tj
+T* (databases.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 351.8899999999999864 Td
+(* Backend Application State:) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 335.3899999999999864 Td
+(* server.ts: In-memory JavaScript Map and array stores \(users, resetTokens, feedbackList, userWorkList,) Tj
+T* (siteConfig\) seeded cleanly from environment variables on startup.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 305.3899999999999864 Td
+(* netlify/functions/api.ts: Persisted across warm serverless container runs in /tmp/hps_store.json.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 288.8899999999999864 Td
+(* Client Preference Storage: localStorage stores non-sensitive UI preferences \(selected theme, non-admin) Tj
+T* (display profile, saved local work cache\). Bearer session tokens are held exclusively in volatile JavaScript) Tj
+T* (memory \(inMemoryAuthToken in src/services/auth/authService.ts\).) Tj
+ET
+0.08 0.17 0.31 rg
+52. 235.3899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 222.3899999999999864 Td
+(Chapter 8: APIs, Libraries and External Packages) Tj
+ET
+0.08 0.17 0.31 rg
+52. 203.3899999999999864 491.2799999999999727 -19. re
+f
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+57. 193.3899999999999864 Td
+(Package) Tj
+ET
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+220.7599999999999909 193.3899999999999864 Td
+(Version) Tj
+ET
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+384.5199999999999818 193.3899999999999864 Td
+(Role) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 184.3899999999999864 491.2799999999999727 -30. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 174.3899999999999864 Td
+(@google/genai) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 174.3899999999999864 Td
+(^2.4.0) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 174.3899999999999864 Td
+(Server-side Gemini AI model integration) Tj
+T* (\(POST /api/ai/chat\)) Tj
+ET
+1. g
+0.8 0.84 0.88 RG
+52. 154.3899999999999864 491.2799999999999727 -30. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 144.3899999999999864 Td
+(pdfjs-dist) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 144.3899999999999864 Td
+(^6.5.438) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 144.3899999999999864 Td
+(Client-side PDF parsing, text extraction) Tj
+T* (& canvas rasterization) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 124.3899999999999864 491.2799999999999727 -41. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 114.3899999999999864 Td
+(jspdf) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 114.3899999999999864 Td
+(^4.2.1) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 114.3899999999999864 Td
+(PDF creation for Image-to-PDF,) Tj
+T* (Word-to-PDF, PPTX-to-PDF & Passport) Tj
+T* (sheets) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 4 of 15) Tj
+ET
+endstream
+endobj
+11 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 12 0 R
+>>
+endobj
+12 0 obj
+<<
+/Length 7675
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+1. g
+0.8 0.84 0.88 RG
+52. 787.8899999999999864 491.2799999999999727 -19. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 777.8899999999999864 Td
+(pdf-lib) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 777.8899999999999864 Td
+(^1.17.1) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 777.8899999999999864 Td
+(Low-level PDF structure support) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 768.8899999999999864 491.2799999999999727 -30. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 758.8899999999999864 Td
+(docx) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 758.8899999999999864 Td
+(^9.14.0) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 758.8899999999999864 Td
+(OpenXML .docx document compilation) Tj
+T* (\(PDF-to-Word, Image-to-Word\)) Tj
+ET
+1. g
+0.8 0.84 0.88 RG
+52. 738.8899999999999864 491.2799999999999727 -30. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 728.8899999999999864 Td
+(pptxgenjs) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 728.8899999999999864 Td
+(^4.0.1) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 728.8899999999999864 Td
+(16:9 PowerPoint .pptx generation) Tj
+T* (\(Image-to-PPTX, PDF-to-PPTX\)) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 708.8899999999999864 491.2799999999999727 -30. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 698.8899999999999864 Td
+(jszip) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 698.8899999999999864 Td
+(^3.10.2) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 698.8899999999999864 Td
+(In-browser decompression of .docx and) Tj
+T* (.pptx ZIP XML archives) Tj
+ET
+1. g
+0.8 0.84 0.88 RG
+52. 678.8899999999999864 491.2799999999999727 -30. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 668.8899999999999864 Td
+(nodemailer) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 668.8899999999999864 Td
+(^10.3.1) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 668.8899999999999864 Td
+(Server-side Gmail SMTP email transport) Tj
+T* (for Forgot Password links) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 648.8899999999999864 491.2799999999999727 -19. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 638.8899999999999864 Td
+(express) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 638.8899999999999864 Td
+(^4.21.2) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 638.8899999999999864 Td
+(Node HTTP API server) Tj
+ET
+1. g
+0.8 0.84 0.88 RG
+52. 629.8899999999999864 491.2799999999999727 -19. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 619.8899999999999864 Td
+(dotenv) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 619.8899999999999864 Td
+(^17.2.3) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 619.8899999999999864 Td
+(Environment variable loading) Tj
+ET
+0.08 0.17 0.31 rg
+52. 582.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 569.8899999999999864 Td
+(Chapter 9: Authentication and User Registration System) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 540.8899999999999864 Td
+(User registration \(POST /api/auth/register\) validates email format, enforces 6-128 character password bounds,) Tj
+T* (normalizes email addresses, rejects duplicate registrations with HTTP 409, hashes passwords with a unique) Tj
+T* (16-byte random salt \(crypto.scryptSync\(..., 64\)\), hardcodes role: 'user', and returns HTTP 201 JSON containing a) Tj
+T* (signed 7-day HMAC-SHA256 bearer token.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 478.8899999999999864 Td
+(On the client, src/services/auth/authService.ts implements requestApiJson\(\) which inspects Content-Type and) Tj
+T* (leading <!DOCTYPE/<html prefixes before invoking JSON.parse\(\), preventing the classic static-hosting) Tj
+T* ("Unexpected token '<', '<!DOCTYPE ...' is not valid JSON" crash and falling back to /.netlify/functions/api/* when) Tj
+T* (needed.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 411.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 398.8899999999999864 Td
+(Chapter 10: Login, Logout and Forgot Password System) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 369.8899999999999864 Td
+(* Login \(POST /api/auth/login\): Rate-limited \(5-8/min per IP\), validates credentials via constant-time) Tj
+T* (crypto.timingSafeEqual, and returns user metadata plus signed token.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 339.8899999999999864 Td
+(* Logout \(signOutUser\(\) & AuthModal.handleSignOut\(\)\): Clears in-memory inMemoryAuthToken and resets) Tj
+T* (AuthModal state \(viewMode = 'signin', clears password/errors\) so reopening the modal immediately displays) Tj
+T* (Sign In and the Forgot Password? link.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 296.3899999999999864 Td
+(* Forgot Password \(POST /api/auth/forgot-password\): Located directly below the Sign In password input.) Tj
+T* (Rate-limited \(5 requests / 15 min\), returns an enumeration-safe 200 OK message without leaking account) Tj
+T* (existence or reset tokens in HTTP JSON.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 252.8899999999999864 Td
+(* Reset Verification & Completion \(GET /api/auth/verify-reset-token, POST /api/auth/reset-password,) Tj
+T* (ResetPasswordPage.tsx\): Generates cryptographically random 32-byte hex tokens valid for 1 hour. Displays) Tj
+T* (live password strength feedback \(checkPasswordStrength\), updates the scrypt password hash, marks the token) Tj
+T* (consumed, and deletes it immediately so links cannot be reused.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 185.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 172.8899999999999864 Td
+(Chapter 11: Gmail SMTP and Email Configuration) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 143.8899999999999864 Td
+(Password reset emails are dispatched server-side via nodemailer using SMTP_HOST, SMTP_PORT,) Tj
+T* (SMTP_SECURE, SMTP_USER, SMTP_PASS, and SMTP_FROM environment variables \(server.ts:38-65 and) Tj
+T* (netlify/functions/api.ts:421-485\). When SMTP_USER ends with @gmail.com and SMTP_HOST is omitted, it) Tj
+T* (defaults cleanly to smtp.gmail.com \(port 587 STARTTLS or 465 SSL\). User display names are sanitized via) Tj
+T* (escapeHtml\(\) before rendering inside email HTML bodies. If SMTP environment variables are not set, the) Tj
+T* (backend truthfully reports emailConfigured: false with setup instructions instead of fabricating delivery.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 5 of 15) Tj
+ET
+endstream
+endobj
+13 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 14 0 R
+>>
+endobj
+14 0 obj
+<<
+/Length 5983
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+0.08 0.17 0.31 rg
+52. 782.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 769.8899999999999864 Td
+(Chapter 12: Admin Dashboard and Security) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 740.8899999999999864 Td
+(All public navigation links to Admin Control Dashboard, Website ZIP downloads, and fake star testimonials were) Tj
+T* (removed from Header.tsx and Footer.tsx. Owner access remains available at /admin \(AdminDashboardPage.tsx\)) Tj
+T* (via real server authentication:) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 697.3899999999999864 Td
+(* Zero Hardcoded Passwords: Admin credentials are seeded strictly from ADMIN_EMAIL /) Tj
+T* (ADMIN_PASSWORD environment variables or established once via a locked first-run claim endpoint \(POST) Tj
+T* (/api/admin/claim, returning 403 once configured\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 653.8899999999999864 Td
+(Strict Authorization \(requireAdminRole\): Every /api/admin/ and /api/download/* route verifies the HMAC-SHA256) Tj
+T* (signature and confirms payload.role === 'admin'. Unauthenticated requests fail with 401 and non-admin) Tj
+T* (accounts fail with 403.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 610.3899999999999864 Td
+(* Anti-Spoofing Frontend Gate: getCurrentUser\(\) \(authService.ts:66-68\) refuses cached role === 'admin' profiles) Tj
+T* (from localStorage unless an active in-memory bearer token is present.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 570.3899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 557.3899999999999864 Td
+(Chapter 13: User Feedback and Rating System) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 528.3899999999999864 Td
+(Fake static reviews, fabricated star ratings, and synthetic user counts were removed from the platform.) Tj
+T* (FeedbackModal.tsx submits genuine visitor ratings \(1-5\) and categorized comments to POST /api/feedback) Tj
+T* (\(server rate-limited at 10/min, input length capped and validated\). Verified feedback is reviewed and triaged \(new /) Tj
+T* (reviewed / deleted\) solely inside the owner /admin portal.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 461.3899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 448.3899999999999864 Td
+(Chapter 14: Complete List of Website Tools and Their Functions) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 419.3899999999999864 Td
+(This chapter documents every single one of the 22 registered tools in src/constants/toolsRegistry.ts.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 391.8899999999999864 Td
+(Tool 1: Smart Calculator \(/tools/calculator\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 373.8899999999999864 Td
+(* Purpose: Evaluate mathematical expressions accurately with operator precedence and parentheses.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 357.3899999999999864 Td
+(* How It Works: Tokenizes numeric inputs and arithmetic operators in src/utils/calculator.ts using a) Tj
+T* (recursive-descent expression evaluator, handling %, decimals, and nested brackets while guarding keyboard) Tj
+T* (shortcuts when typing outside the calculator.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 313.8899999999999864 Td
+(* Technologies / Libraries: React, TypeScript, custom expression parser \(src/utils/calculator.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 297.3899999999999864 Td
+(* Input / Output Formats: Mathematical expression string / keyboard & button presses -> Exact decimal numeric) Tj
+T* (result, calculation history log, clipboard copy.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 267.3899999999999864 Td
+(* Main Functionality: +, -, x, ÷, %, parentheses, backspace, clear, history replay, keyboard input.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 250.8899999999999864 Td
+(* Validation & Error Handling: Safely catches division by zero, malformed brackets, and invalid syntax without) Tj
+T* (crashing.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 220.8899999999999864 Td
+(* Testing Performed: Entered 12 x 5 = in Chromium UI; ran automated tests in tests/unit/ and) Tj
+T* (src/utils/tools.test.ts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 190.8899999999999864 Td
+(* Testing Result: PASS \(rendered 60; all unit assertions passed\).) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 163.3899999999999864 Td
+(Tool 2: Secure Password Generator \(/tools/password-generator\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 145.3899999999999864 Td
+(* Purpose: Generate unpredictable, high-entropy passwords locally.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 128.8899999999999864 Td
+(* How It Works: Samples uniform random indices via browser Web Crypto crypto.getRandomValues\(\) in) Tj
+T* (src/utils/password.ts across user-selected character pools.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 98.8899999999999864 Td
+(* Technologies / Libraries: React, TypeScript, Web Crypto API.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 6 of 15) Tj
+ET
+endstream
+endobj
+15 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 16 0 R
+>>
+endobj
+16 0 obj
+<<
+/Length 6609
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 777.8899999999999864 Td
+(* Input / Output Formats: Length slider \(6-64\) + charset checkboxes -> Random password string, entropy bits &) Tj
+T* (strength rating.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 747.8899999999999864 Td
+(* Main Functionality: Uppercase, lowercase, numbers, symbols, exclude ambiguous characters \(l/1/O/0/I\),) Tj
+T* (one-click regenerate & copy.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 717.8899999999999864 Td
+(* Validation & Error Handling: Guarantees at least one active character set and enforces minimum/maximum) Tj
+T* (length bounds.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 687.8899999999999864 Td
+(* Testing Performed: Generated and toggled character sets in Chromium; verified length and charset) Tj
+T* (compliance in unit tests.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 657.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 630.3899999999999864 Td
+(Tool 3: Live Word & Text Counter \(/tools/word-counter\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 612.3899999999999864 Td
+(* Purpose: Compute live structural writing metrics and speaking/reading durations.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 595.8899999999999864 Td
+(* How It Works: Splits normalized whitespace tokens, sentence delimiters, and double-newline paragraphs) Tj
+T* (inside src/utils/text.ts on every keystroke.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 565.8899999999999864 Td
+(* Technologies / Libraries: React, TypeScript \(src/utils/text.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 549.3899999999999864 Td
+(* Input / Output Formats: Plain text input -> Word count, character count \(with & without spaces\), sentence) Tj
+T* (count, paragraph count, reading & speaking times.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 519.3899999999999864 Td
+(* Main Functionality: Real-time analysis cards, instant clear, sample text, clipboard copy.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 502.8899999999999864 Td
+(* Validation & Error Handling: Gracefully handles empty strings, trailing whitespace, and multi-line breaks \(0) Tj
+T* (counts without NaN\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 472.8899999999999864 Td
+(* Testing Performed: Typed a 10-word / 2-sentence paragraph in Chromium; verified unit tests.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 456.3899999999999864 Td
+(* Testing Result: PASS \(accurately displayed WORDS 10, 56 chars w/ spaces, 47 w/o spaces, 2 sentences, 1) Tj
+T* (paragraph, ~1 min\).) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 415.3899999999999864 Td
+(Tool 4: Universal Unit Converter \(/tools/unit-converter\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 397.3899999999999864 Td
+(* Purpose: Convert measurements accurately across metric and imperial systems.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 380.8899999999999864 Td
+(* How It Works: Maps each unit to a canonical SI base multiplier \(or exact affine formulas for temperature) Tj
+T* (scales\) in src/utils/converter.ts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 350.8899999999999864 Td
+(* Technologies / Libraries: React, TypeScript \(src/utils/converter.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 334.3899999999999864 Td
+(* Input / Output Formats: Numeric value + category + source/target unit -> High-precision converted value +) Tj
+T* (swap button.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 304.3899999999999864 Td
+(* Main Functionality: Length, Area, Weight & Mass, Temperature \(C/F/K\), Volume, and Speed conversions.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 287.8899999999999864 Td
+(* Validation & Error Handling: Rejects non-numeric text gracefully and preserves precision across extreme) Tj
+T* (scales.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 257.8899999999999864 Td
+(* Testing Performed: Switched categories and converted values in Chromium; ran automated test suite.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 241.3899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 213.8899999999999864 Td
+(Tool 5: Date of Birth Calculator \(/tools/dob-calculator\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 195.8899999999999864 Td
+(* Purpose: Compute exact calendar age and chronological milestones.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 179.3899999999999864 Td
+(* How It Works: Computes calendar-aware year, month, and day differences accounting for actual month) Tj
+T* (lengths \(28/29/30/31 days\) and leap years in src/utils/dob.ts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 149.3899999999999864 Td
+(* Technologies / Libraries: React, TypeScript \(src/utils/dob.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 132.8899999999999864 Td
+(* Input / Output Formats: Birth date + optional target date \(YYYY-MM-DD\) -> Years/months/days, weekday born,) Tj
+T* (next birthday countdown, total days/weeks/hours, leap years lived.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 102.8899999999999864 Td
+(* Main Functionality: Instant age calculation, milestone breakdown, birthday indicator.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 86.3899999999999864 Td
+(* Validation & Error Handling: Rejects future birth dates beyond target date with clear validation messaging.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 7 of 15) Tj
+ET
+endstream
+endobj
+17 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 18 0 R
+>>
+endobj
+18 0 obj
+<<
+/Length 6490
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 777.8899999999999864 Td
+(* Testing Performed: Entered 2000-05-15 in Chromium; verified age and birth weekday \(Monday\); ran leap-year) Tj
+T* (unit tests.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 747.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 720.3899999999999864 Td
+(Tool 6: Loan & Mortgage Calculator \(/tools/loan-calculator\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 702.3899999999999864 Td
+(* Purpose: Calculate EMI, interest cost, payoff horizon, and extra-payment savings.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 685.8899999999999864 Td
+(How It Works: Uses standard amortized loan formulas \(M = P  r * \(1+r\)^n / \(\(1+r\)^n - 1\)\) in src/utils/loan.ts with a) Tj
+T* (direct principal / months branch for 0% APR.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 655.8899999999999864 Td
+(* Technologies / Libraries: React, TypeScript \(src/utils/loan.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 639.3899999999999864 Td
+(* Input / Output Formats: Principal, annual interest rate \(%\), tenure, optional extra monthly payment -> Monthly) Tj
+T* (payment, total interest, payoff savings, month-by-month amortization table.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 609.3899999999999864 Td
+(* Main Functionality: Interactive sliders, summary metrics, and full schedule table.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 592.8899999999999864 Td
+(* Validation & Error Handling: Guards against zero-interest division errors and negative/zero principal or term) Tj
+T* (inputs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 562.8899999999999864 Td
+(* Testing Performed: Computed standard mortgage schedules in Chromium; ran 0% APR and extra-payment) Tj
+T* (unit assertions.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 532.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 505.3899999999999864 Td
+(Tool 7: Passport Photo Maker \(/tools/passport-photo-maker\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 487.3899999999999864 Td
+(* Purpose: Prepare compliant high-DPI biometric passport/visa photos and printable 4x6" sheets.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 470.8899999999999864 Td
+(* How It Works: Converts physical millimeter sizes to pixels via mmToPixels\(mm, dpi\), draws) Tj
+T* (zoomed/panned/rotated portraits onto HTML5 Canvas \(src/services/image/passportService.ts\), and builds a) Tj
+T* (multi-copy 4x6" sheet exported as both JPEG and jsPDF PDF.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 427.3899999999999864 Td
+(* Technologies / Libraries: HTML5 Canvas, jspdf, src/services/image/passportService.ts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 410.8899999999999864 Td
+(* Input / Output Formats: Input PNG/JPG/WebP -> Output cropped PNG/JPG single photo + 4x6" multi-copy) Tj
+T* (JPEG & PDF sheet.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 380.8899999999999864 Td
+(* Main Functionality: EU/UK/India \(35x45 mm\), US/OCI \(2x2 in\), China \(33x48 mm\), Custom mm presets,) Tj
+T* (150/300/600 DPI, zoom/pan/tilt, background base fills.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 350.8899999999999864 Td
+(* Validation & Error Handling: Validates 0-byte files, >20MB limits, non-image MIME types, decode failures, and) Tj
+T* (revokes stale ObjectURLs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 320.8899999999999864 Td
+(* Testing Performed: Uploaded sample.png, rendered 35x45mm @ 300 DPI, downloaded) Tj
+T* (hps-passport-photo-35x45mm.jpg & hps-passport-print-ready.pdf.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 290.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 263.3899999999999864 Td
+(Tool 8: Precision Image Resizer \(/tools/image-resizer\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 245.3899999999999864 Td
+(* Purpose: Resize and re-encode images by exact pixel or physical print units \(mm, cm, in\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 228.8899999999999864 Td
+(* How It Works: Converts physical units and DPI into pixel dimensions in src/services/image/resizerService.ts,) Tj
+T* (scales smoothly on Canvas, and encodes to the chosen format/quality.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 198.8899999999999864 Td
+(* Technologies / Libraries: HTML5 Canvas, src/services/image/resizerService.ts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 182.3899999999999864 Td
+(* Input / Output Formats: PNG/JPG/WebP -> Resized PNG, JPG, or WebP blob with live output byte preview.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 165.8899999999999864 Td
+(* Main Functionality: Unit selector, aspect-ratio lock, DPI selector \(72/150/300/600\), quality slider.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 149.3899999999999864 Td
+(* Validation & Error Handling: Validates empty/corrupt/oversized \(>20MB\) files and cleans up ObjectURLs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 132.8899999999999864 Td
+(* Testing Performed: Uploaded sample.png, adjusted resize controls, verified enabled "Download Resized) Tj
+T* (Image" output.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 102.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 8 of 15) Tj
+ET
+endstream
+endobj
+19 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 20 0 R
+>>
+endobj
+20 0 obj
+<<
+/Length 6401
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 771.8899999999999864 Td
+(Tool 9: Image Background Colour Changer \(/tools/image-background-changer\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 753.8899999999999864 Td
+(* Purpose: Replace or remove photo backgrounds with studio colours, custom hex colours, or transparency) Tj
+T* (without altering the person/subject.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 723.8899999999999864 Td
+(* How It Works: Auto-samples border/corner backdrop colour \(detectBackgroundColor\) or uses a user-clicked) Tj
+T* (Eyedropper pixel \(src/services/image/backgroundRemovalService.ts\). Computes perceptual Redmean color) Tj
+T* (distance \(colorDistance\), runs 4-neighbor connected flood-fill from all 4 image edges \(Smart Border Fill\) or) Tj
+T* (global chroma matching, applies soft boundary feathering \(edgeSmoothness\), and composites the intact) Tj
+T* (foreground over the new backdrop.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 653.3899999999999864 Td
+(* Technologies / Libraries: HTML5 Canvas ImageData, Redmean perceptual color distance, Flood-Fill BFS) Tj
+T* (segmentation.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 623.3899999999999864 Td
+(* Input / Output Formats: PNG/JPG/WebP -> Lossless PNG \(supports Transparent alpha\) or solid-background) Tj
+T* (JPG.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 593.3899999999999864 Td
+(* Main Functionality: 15 color swatches + transparent checker mode, hex color picker, canvas Eyedropper,) Tj
+T* (Tolerance \(5-90%\) & Feather \(0-8 px\) sliders, Edited / Split / Original comparison views.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 563.3899999999999864 Td
+(* Validation & Error Handling: Validates file size \(<=20MB\), empty files, image decode failure, and revokes) Tj
+T* (ObjectURLs cleanly.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 533.3899999999999864 Td
+(* Testing Performed: Uploaded sample.png, clicked "Passport Sky Blue" \(#38BDF8\), verified foreground) Tj
+T* (preserved & downloaded valid sample-bg-changed.png and sample-bg-changed.jpg.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 503.3899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 475.8899999999999864 Td
+(Tool 10: Convert All - Hub \(/tools/convert-all\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 457.8899999999999864 Td
+(* Purpose: Provide a central conversion matrix routing users to all 12 format converters.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 441.3899999999999864 Td
+(* How It Works: Groups CONVERTER_CONFIGS cleanly inside ConvertAllHub.tsx and launches) Tj
+T* (DocumentConverterWorkspace routes.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 411.3899999999999864 Td
+(* Technologies / Libraries: React, TypeScript.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 394.8899999999999864 Td
+(* Input / Output Formats: Interactive category & converter route cards.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 378.3899999999999864 Td
+(* Main Functionality: Unified entry point across PDF, Word, PowerPoint, and Image workflows.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 361.8899999999999864 Td
+(* Validation & Error Handling: Routes strictly to validated converter slugs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 345.3899999999999864 Td
+(* Testing Performed: Loaded /tools/convert-all in Chromium across desktop and mobile \(390x844\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 328.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 301.3899999999999864 Td
+(Tool 11: Image to PDF Converter \(/tools/image-to-pdf\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 283.3899999999999864 Td
+(* Purpose: Compile one or multiple images into an A4 PDF document.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 266.8899999999999864 Td
+(* How It Works: Measures each image's dimensions and draws aspect-fitted pages into a jsPDF instance) Tj
+T* (\(src/services/conversion/pdfService.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 236.8899999999999864 Td
+(* Technologies / Libraries: jspdf, HTML5 Canvas.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 220.3899999999999864 Td
+(* Input / Output Formats: JPG, PNG, WebP \(multi-file\) -> Single .pdf file.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 203.8899999999999864 Td
+(* Main Functionality: Batch image sequencing, A4 margin fitting, instant preview & download.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 187.3899999999999864 Td
+(* Validation & Error Handling: Enforces extension/MIME validation, 50MB limit, and user-facing conversion error) Tj
+T* (alerts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 157.3899999999999864 Td
+(* Testing Performed: Uploaded sample.png and executed conversion in Chromium.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 140.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 113.3899999999999864 Td
+(Tool 12: PDF to Image Extractor \(/tools/pdf-to-image\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 95.3899999999999864 Td
+(* Purpose: Render each page of a PDF file as a crisp PNG image.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+495.4249999999999545 26. Td
+(Page 9 of 15) Tj
+ET
+endstream
+endobj
+21 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 22 0 R
+>>
+endobj
+22 0 obj
+<<
+/Length 6796
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 777.8899999999999864 Td
+(* How It Works: Loads ArrayBuffer into Mozilla pdfjs-dist \(bundled worker\), renders each PDF page onto an) Tj
+T* (HTML5 Canvas, and converts frames to downloadable PNG blobs \(pdfService.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 747.8899999999999864 Td
+(* Technologies / Libraries: pdfjs-dist, HTML5 Canvas.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 731.3899999999999864 Td
+(* Input / Output Formats: .pdf -> Per-page .png image cards with accessible download buttons.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 714.8899999999999864 Td
+(* Main Functionality: Multi-page extraction, thumbnail preview, individual/all download.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 698.3899999999999864 Td
+(* Validation & Error Handling: Rejects invalid/empty PDFs cleanly and revokes blob URLs on unmount/reset.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 681.8899999999999864 Td
+(* Testing Performed: Uploaded real multi-object sample.pdf in Chromium; verified rendered PNG output and) Tj
+T* (enabled Download button.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 651.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 624.3899999999999864 Td
+(Tool 13: PDF to Word \(DOCX\) \(/tools/pdf-to-word\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 606.3899999999999864 Td
+(* Purpose: Convert PDF text pages into editable Microsoft Word \(.docx\) documents.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 589.8899999999999864 Td
+(* How It Works: Extracts positioned text items per page via pdfjs-dist, groups text runs by Y-coordinate lines,) Tj
+T* (and packs structured paragraphs and page breaks via docx \(src/services/conversion/docxService.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 559.8899999999999864 Td
+(* Technologies / Libraries: pdfjs-dist, docx.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 543.3899999999999864 Td
+(* Input / Output Formats: .pdf -> .docx Word document.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 526.8899999999999864 Td
+(* Main Functionality: Multi-page text extraction, paragraph construction, direct .docx download.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 510.3899999999999864 Td
+(* Validation & Error Handling: Rejects non-PDF files, empty uploads, and catches parse errors cleanly.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 493.8899999999999864 Td
+(* Testing Performed: Uploaded sample.pdf in Chromium and verified .docx blob generation.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 477.3899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 449.8899999999999864 Td
+(Tool 14: Word \(DOCX\) to PDF \(/tools/word-to-pdf\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 431.8899999999999864 Td
+(* Purpose: Convert Microsoft Word .docx files into universal printable PDFs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 415.3899999999999864 Td
+(* How It Works: Decompresses word/document.xml via jszip, parses headings, paragraphs, tabs, breaks, and) Tj
+T* (XML entities \(extractDocxContent\), and lays out paginated A4 lines using jsPDF.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 385.3899999999999864 Td
+(* Technologies / Libraries: jszip, jspdf, src/services/conversion/docxService.ts, pdfService.ts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 368.8899999999999864 Td
+(* Input / Output Formats: .docx -> Paginated .pdf.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 352.3899999999999864 Td
+(* Main Functionality: Multi-page text wrapping, heading emphasis, printable output.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 335.8899999999999864 Td
+(* Validation & Error Handling: Rejects malformed/non-DOCX archives with explicit error banners; XML entity) Tj
+T* (decoding unit-tested.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 305.8899999999999864 Td
+(* Testing Performed: Uploaded valid OpenXML sample.docx in Chromium and verified .pdf generation.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 289.3899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 261.8899999999999864 Td
+(Tool 15: Image to Word \(DOCX\) \(/tools/image-to-word\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 243.8899999999999864 Td
+(* Purpose: Embed photos or scanned images inside a formatted Microsoft Word .docx document.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 227.3899999999999864 Td
+(* How It Works: Normalizes each image onto Canvas, calculates proportional EMU dimensions to fit page) Tj
+T* (margins, and compiles ImageRun elements via docx.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 197.3899999999999864 Td
+(* Technologies / Libraries: docx, HTML5 Canvas.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 180.8899999999999864 Td
+(* Input / Output Formats: JPG, PNG, WebP -> .docx.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 164.3899999999999864 Td
+(* Main Functionality: Single or multi-image document assembly with clean page framing.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 147.8899999999999864 Td
+(* Validation & Error Handling: Validates image decode and 50MB file limit before packaging.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 131.3899999999999864 Td
+(* Testing Performed: Uploaded sample.png in Chromium and verified .docx download readiness.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 114.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+490.75 26. Td
+(Page 10 of 15) Tj
+ET
+endstream
+endobj
+23 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 24 0 R
+>>
+endobj
+24 0 obj
+<<
+/Length 6943
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 771.8899999999999864 Td
+(Tool 16: Word \(DOCX\) to Image \(/tools/word-to-image\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 753.8899999999999864 Td
+(* Purpose: Render Microsoft Word pages as standalone PNG graphic cards.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 737.3899999999999864 Td
+(* How It Works: Extracts .docx text blocks via jszip \(docxService.ts\) and rasterizes formatted typography across) Tj
+T* (wrapped A4-proportioned Canvas sheets exported as .png.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 707.3899999999999864 Td
+(* Technologies / Libraries: jszip, HTML5 Canvas.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 690.8899999999999864 Td
+(* Input / Output Formats: .docx -> Per-page .png cards.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 674.3899999999999864 Td
+(* Main Functionality: Multi-page pagination, crisp high-contrast card rendering, per-page download.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 657.8899999999999864 Td
+(* Validation & Error Handling: Handles missing document.xml gracefully and revokes Blob URLs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 641.3899999999999864 Td
+(* Testing Performed: Uploaded sample.docx in Chromium and verified PNG card export.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 624.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 597.3899999999999864 Td
+(Tool 17: Image to PowerPoint \(PPTX\) \(/tools/image-to-powerpoint\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 579.3899999999999864 Td
+(* Purpose: Package images directly onto 16:9 widescreen PowerPoint slides.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 562.8899999999999864 Td
+(* How It Works: Reads image data URIs and aspect dimensions \(pptxService.ts\), centering each image across) Tj
+T* (10 x 5.625 in widescreen slides with pptxgenjs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 532.8899999999999864 Td
+(* Technologies / Libraries: pptxgenjs, HTML5 Canvas.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 516.3899999999999864 Td
+(* Input / Output Formats: JPG, PNG, WebP -> .pptx.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 499.8899999999999864 Td
+(* Main Functionality: One slide per uploaded image, clean margins, instant .pptx export.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 483.3899999999999864 Td
+(* Validation & Error Handling: Validates valid image files within size limit before building presentation.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 466.8899999999999864 Td
+(* Testing Performed: Uploaded sample.png in Chromium and verified .pptx output enabled.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 450.3899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 422.8899999999999864 Td
+(Tool 18: PDF to PowerPoint \(PPTX\) \(/tools/pdf-to-powerpoint\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 404.8899999999999864 Td
+(* Purpose: Convert PDF document pages into native PowerPoint .pptx slides.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 388.3899999999999864 Td
+(* How It Works: Renders each PDF page via pdfjs-dist to PNG frames and inserts full-bleed slide images onto) Tj
+T* (16:9 pptxgenjs slides \(pptxService.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 358.3899999999999864 Td
+(* Technologies / Libraries: pdfjs-dist, pptxgenjs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 341.8899999999999864 Td
+(* Input / Output Formats: .pdf -> .pptx.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 325.3899999999999864 Td
+(* Main Functionality: Preserves exact PDF page layouts on PowerPoint slides.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 308.8899999999999864 Td
+(* Validation & Error Handling: Catches malformed PDFs and displays clear loading/error states.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 292.3899999999999864 Td
+(* Testing Performed: Uploaded sample.pdf in Chromium and confirmed .pptx generation.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 275.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 248.3899999999999864 Td
+(Tool 19: PowerPoint \(PPTX\) to PDF \(/tools/powerpoint-to-pdf\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 230.3899999999999864 Td
+(* Purpose: Convert PowerPoint .pptx presentations into compact PDF handouts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 213.8899999999999864 Td
+(How It Works: Unzips ppt/slides/slide.xml files with jszip, sorts numerically \(slide1.xml, slide2.xml, ...\), extracts) Tj
+T* (slide titles and bullets \(extractPptxSlides\), and renders widescreen PDF pages via jsPDF.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 183.8899999999999864 Td
+(* Technologies / Libraries: jszip, jspdf, src/services/conversion/pptxService.ts.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 167.3899999999999864 Td
+(* Input / Output Formats: .pptx -> Landscape .pdf handout.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 150.8899999999999864 Td
+(* Main Functionality: Slide title/bullet preservation, slide numbers, instant PDF export.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 134.3899999999999864 Td
+(* Validation & Error Handling: Rejects invalid PPTX packages and guards XML parsing safely; parser verified) Tj
+T* (via unit tests.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 104.3899999999999864 Td
+(* Testing Performed: Uploaded valid OpenXML sample.pptx in Chromium; unit-tested extractPptxSlides.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 87.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+490.75 26. Td
+(Page 11 of 15) Tj
+ET
+endstream
+endobj
+25 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 26 0 R
+>>
+endobj
+26 0 obj
+<<
+/Length 6545
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 771.8899999999999864 Td
+(Tool 20: PowerPoint \(PPTX\) to Image \(/tools/powerpoint-to-image\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 753.8899999999999864 Td
+(* Purpose: Export PowerPoint .pptx slides as standalone 16:9 PNG graphic cards.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 737.3899999999999864 Td
+(* How It Works: Extracts slide hierarchy via jszip and draws 1280x720 styled slide canvases in pptxService.ts,) Tj
+T* (exporting PNG blobs for each slide.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 707.3899999999999864 Td
+(* Technologies / Libraries: jszip, HTML5 Canvas.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 690.8899999999999864 Td
+(* Input / Output Formats: .pptx -> .png slide images.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 674.3899999999999864 Td
+(* Main Functionality: HD slide rasterization, per-slide preview and download.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 657.8899999999999864 Td
+(* Validation & Error Handling: Validates archive entries cleanly before rendering canvases.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 641.3899999999999864 Td
+(* Testing Performed: Uploaded sample.pptx in Chromium and verified PNG card export.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 624.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 597.3899999999999864 Td
+(Tool 21: JPG to PNG Converter \(/tools/jpg-to-png\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 579.3899999999999864 Td
+(* Purpose: Convert compressed JPEG photographs into lossless PNG images.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 562.8899999999999864 Td
+(* How It Works: Decodes the uploaded image cleanly via browser Image loader onto HTML5 Canvas and) Tj
+T* (outputs an image/png blob \(src/services/conversion/imageService.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 532.8899999999999864 Td
+(* Technologies / Libraries: HTML5 Canvas \(src/services/conversion/imageService.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 516.3899999999999864 Td
+(* Input / Output Formats: .jpg / .jpeg / .webp -> .png.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 499.8899999999999864 Td
+(* Main Functionality: Lossless re-encoding with zero server upload.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 483.3899999999999864 Td
+(* Validation & Error Handling: Rejects empty/corrupted files and revokes temporary Blob URLs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 466.8899999999999864 Td
+(* Testing Performed: Converted real raster input in Chromium and verified enabled PNG download.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 450.3899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.008 0.518 0.78 rg
+52. 422.8899999999999864 Td
+(Tool 22: PNG to JPG Converter \(/tools/png-to-jpg\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 404.8899999999999864 Td
+(* Purpose: Convert PNG graphics into compact .jpg files with crisp solid white backing.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 388.3899999999999864 Td
+(* How It Works: Fills Canvas with solid #FFFFFF before compositing PNG alpha pixels so transparent regions) Tj
+T* (turn cleanly white instead of black \(imageService.ts\), then encodes as image/jpeg.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 358.3899999999999864 Td
+(* Technologies / Libraries: HTML5 Canvas \(src/services/conversion/imageService.ts\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 341.8899999999999864 Td
+(* Input / Output Formats: .png -> .jpg.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 325.3899999999999864 Td
+(* Main Functionality: Automatic alpha-to-white flattening and compressed .jpg export.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 308.8899999999999864 Td
+(* Validation & Error Handling: Validates MIME/size bounds and decodes safely via browser APIs.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 292.3899999999999864 Td
+(* Testing Performed: Uploaded sample.png in Chromium and verified valid .jpg download readiness.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 275.8899999999999864 Td
+(* Testing Result: PASS.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 249.3899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 236.3899999999999864 Td
+(Chapter 15: Image Background Colour Changer) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 207.3899999999999864 Td
+(Added at /tools/image-background-changer) Tj
+T* (\(src/tools/image-background-changer/ImageBackgroundChangerTool.tsx +) Tj
+T* (src/services/image/backgroundRemovalService.ts\), this tool enables users to change photo backdrops without) Tj
+T* (degrading foreground subjects:) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 150.3899999999999864 Td
+(* Segmentation Modes: Smart Border Fill \(Safe\) initiates a 4-neighbor BFS flood-fill strictly from image borders) Tj
+T* (so interior colours inside shirts or eyes are untouched; Global Chroma Match replaces matching chroma hues) Tj
+T* (globally across the frame.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 106.8899999999999864 Td
+(* Color Engine: Uses perceptual Redmean color difference \(colorDistance\) with adjustable Color Tolerance) Tj
+T* (\(5-90%\) and Edge Feathering \(0-8 px\) to smooth hair and shoulder transitions.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+490.75 26. Td
+(Page 12 of 15) Tj
+ET
+endstream
+endobj
+27 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 28 0 R
+>>
+endobj
+28 0 obj
+<<
+/Length 5765
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 777.8899999999999864 Td
+(* Customization & Export: Includes 15 curated swatches \(including Transparent checkerboard preview\), a hex) Tj
+T* (color wheel/input, a live canvas Eyedropper sampler, Edited/Split/Original preview modes, and lossless PNG +) Tj
+T* (solid JPG downloads.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 724.3899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 711.3899999999999864 Td
+(Chapter 16: File Uploading and Conversion System) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 682.3899999999999864 Td
+(File handling across all image and document converters follows a strict safety lifecycle:) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 665.8899999999999864 Td
+(1. Input Checks: Rejects 0-byte uploads, enforces file size caps \(20MB on Canvas photo editors, 50MB on) Tj
+T* (multi-file document converters\), and validates file MIME types/extensions \(image/*, .pdf, .docx, .pptx\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 635.8899999999999864 Td
+(2. Decode Verification: Probes images using Image.onload / Image.onerror and catches binary/XML parser) Tj
+T* (errors \(pdfjs-dist, jszip\) before clearing loading indicators.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 605.8899999999999864 Td
+(3. Memory Hygiene: Tracks temporary blob: URLs via React refs and invokes URL.revokeObjectURL\(\) upon) Tj
+T* (image replacement or component unmount to prevent browser memory leaks.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 565.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 552.8899999999999864 Td
+(Chapter 17: Website Folder and Source Code Structure) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 523.8899999999999864 Td
+(The repository cleanly separates UI components \(src/components/\), route views \(src/pages/\), registered tool) Tj
+T* (workspaces \(src/tools/<slug>/\), pure calculation utilities \(src/utils/\), client conversion engines \(src/services/\),) Tj
+T* (visual themes \(src/themes/\), local Express API \(server.ts\), serverless Netlify handler \(netlify/functions/api.ts\), tests) Tj
+T* (\(tests/\), and engineering docs \(Documentation/\). Refer to Documentation/PROJECT_STRUCTURE.md for the full) Tj
+T* (annotated file tree.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 443.3899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 430.3899999999999864 Td
+(Chapter 18: Mobile Responsive Design) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 401.3899999999999864 Td
+(The responsive design overhaul keeps the 1440px laptop experience compact and authoritative while adapting) Tj
+T* (seamlessly to tablets \(768x1024\) and mobile phones \(390x844\):) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 371.3899999999999864 Td
+(* Single-Row Adaptive Header: Adjusted compact logo sizing \(Logo.tsx\) and responsive spacing \(Header.tsx\)) Tj
+T* (so header buttons, search trigger, theme button, and sign-in fit cleanly without wrapping or clipping on) Tj
+T* (tablet/mobile.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 327.8899999999999864 Td
+(* Responsive Grids & Cards: Homepage tool cards, converter dropzones, passport controls, and calculation) Tj
+T* (outputs stack vertically on small viewports \(grid-cols-1 sm:grid-cols-2 lg:grid-cols-3\) with comfortable tap targets.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 297.8899999999999864 Td
+(* Verified Zero Overflow: Automated Chromium measurement verified scrollWidth <= innerWidth across all 26) Tj
+T* (application routes at 390x844.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 257.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 244.8899999999999864 Td
+(Chapter 19: Website Privacy and Security Features) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 215.8899999999999864 Td
+(Key verified security protections include:) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 199.3899999999999864 Td
+(* Per-user salted scrypt password hashing with crypto.timingSafeEqual verification.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 182.8899999999999864 Td
+(* Signed HMAC-SHA256 7-day bearer tokens stored exclusively in memory \(inMemoryAuthToken\) on the client.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 166.3899999999999864 Td
+(* Removal of all public Admin links, public source-ZIP downloads, and fake star testimonials/reviews.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 149.8899999999999864 Td
+(* Server-enforced owner authorization \(requireAdminRole\), least-privilege 'user' role locking on self-registration,) Tj
+T* (single-use random 32-byte reset tokens, IP rate limiting, HTML entity escaping in outbound emails, and) Tj
+T* (server-side API secret isolation \(GEMINI_API_KEY, ADMIN_PASSWORD, SESSION_SECRET, SMTP_PASS\).) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+490.75 26. Td
+(Page 13 of 15) Tj
+ET
+endstream
+endobj
+29 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 30 0 R
+>>
+endobj
+30 0 obj
+<<
+/Length 7092
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+0.08 0.17 0.31 rg
+52. 782.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 769.8899999999999864 Td
+(Chapter 20: Netlify Hosting and Deployment Configuration) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 740.8899999999999864 Td
+(Netlify production hosting uses netlify.toml and public/_redirects to prioritize /api/ -> /.netlify/functions/api/:splat) Tj
+T* (\(200\) ahead of / -> /index.html \(200\). This prevents SPA rewrites from serving HTML pages to /api/auth/) Tj
+T* (endpoints. src/services/auth/authService.ts adds a second JSON guard inspecting Content-Type and HTML) Tj
+T* (prefixes before calling JSON.parse\(\). Environment variables configured in Netlify's UI \(SESSION_SECRET,) Tj
+T* (ADMIN_EMAIL, ADMIN_PASSWORD, SMTP_\) activate persistent owner authentication and Gmail SMTP reset) Tj
+T* (emails.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 646.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 633.8899999999999864 Td
+(Chapter 21: Testing Methods and Testing Results) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 604.8899999999999864 Td
+(Unit & Integration Tests \(npm test\): 28 tests in tests//.test.ts passed \(28/28\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 588.3899999999999864 Td
+(* Pure Logic Tests \(src/utils/tools.test.ts\): 6 tests passed \(6/6\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 571.8899999999999864 Td
+(* TypeScript & Production Build: tsc --noEmit \(0 errors\) and vite build succeeded cleanly.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 555.3899999999999864 Td
+(* Headless Chromium Verification \(playwright-cli\): Verified all 22 tools + Convert All Hub with real .pdf, .docx,) Tj
+T* (.pptx, and .png fixtures, zero horizontal overflow at 390x844, clean tablet \(768x1024\) and desktop \(1440x900\)) Tj
+T* (screenshots, interactive Auth / Forgot Password / AI Help Desk / Feedback flows, and HTTP status checks) Tj
+T* (\(201, 200, 401, 403\).) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 498.3899999999999864 Td
+(* Scope Boundary: Live email delivery to an external remote Gmail inbox is explicitly documented as NOT) Tj
+T* (TESTED until production SMTP credentials are exercised against a real mailbox.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 458.3899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 445.3899999999999864 Td
+(Chapter 22: Known Issues and Their Solutions) Tj
+ET
+0.08 0.17 0.31 rg
+52. 426.3899999999999864 491.2799999999999727 -19. re
+f
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+57. 416.3899999999999864 Td
+(Issue Investigated) Tj
+ET
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+220.7599999999999909 416.3899999999999864 Td
+(Root Cause) Tj
+ET
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+384.5199999999999818 416.3899999999999864 Td
+(Resolution Applied) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 407.3899999999999864 491.2799999999999727 -52. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 397.3899999999999864 Td
+(Registration error: "Unexpected token) Tj
+T* ('<', '<!DOCTYPE ...' is not valid JSON") Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 397.3899999999999864 Td
+(Static SPA redirect could serve) Tj
+T* (index.html for /api/* paths when) Tj
+T* (unrouted.) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 397.3899999999999864 Td
+(Added Netlify redirect priority \(/api/ ->) Tj
+T* (function before / -> index.html\), added) Tj
+T* (netlify/functions/api.ts, and implemented) Tj
+T* (HTML-safe parsing in requestApiJson\(\).) Tj
+ET
+1. g
+0.8 0.84 0.88 RG
+52. 355.3899999999999864 491.2799999999999727 -52. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 345.3899999999999864 Td
+(Auth modal hiding "Forgot Password?") Tj
+T* (after Sign Up -> Sign Out) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 345.3899999999999864 Td
+(AuthModal.tsx retained viewMode ===) Tj
+T* ('signup' across sign-out and close) Tj
+T* (actions.) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 345.3899999999999864 Td
+(Updated AuthModal.tsx to reset) Tj
+T* (viewMode to 'signin' and clear) Tj
+T* (password/error state on login,) Tj
+T* (registration, and sign-out.) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 303.3899999999999864 491.2799999999999727 -41. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 293.3899999999999864 Td
+(Tablet header wrapping \(768x1024\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 293.3899999999999864 Td
+(Logo and right action bar exceeded) Tj
+T* (narrow tablet horizontal budget.) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 293.3899999999999864 Td
+(Tightened responsive spacing and) Tj
+T* (logo/label breakpoints in Logo.tsx and) Tj
+T* (Header.tsx.) Tj
+ET
+1. g
+0.8 0.84 0.88 RG
+52. 262.3899999999999864 491.2799999999999727 -63. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 252.3899999999999864 Td
+(Missing ObjectURL revocation &) Tj
+T* (zero-byte checks on image tools) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 252.3899999999999864 Td
+(Uploaded blobs could stay retained) Tj
+T* (across repeated uploads; empty files) Tj
+T* (lacked early feedback.) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 252.3899999999999864 Td
+(Added prev*UrlRef cleanup and 0-byte /) Tj
+T* (20MB / MIME checks in) Tj
+T* (ImageBackgroundChangerTool.tsx,) Tj
+T* (PassportPhotoTool.tsx, and) Tj
+T* (ImageResizerTool.tsx.) Tj
+ET
+0.97 0.98 0.99 rg
+0.8 0.84 0.88 RG
+52. 199.3899999999999864 491.2799999999999727 -52. re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+57. 189.3899999999999864 Td
+(Hardcoded sample admin password in) Tj
+T* (SETUP_GUIDE.md) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+220.7599999999999909 189.3899999999999864 Td
+(Legacy setup guide example showed a) Tj
+T* (static sample password.) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.2 0.255 0.333 rg
+384.5199999999999818 189.3899999999999864 Td
+(Replaced with empty) Tj
+T* (ADMIN_PASSWORD="" template) Tj
+T* (referencing environment variables and) Tj
+T* (one-time /admin claim.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+490.75 26. Td
+(Page 14 of 15) Tj
+ET
+endstream
+endobj
+31 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 32 0 R
+>>
+endobj
+32 0 obj
+<<
+/Length 2477
+>>
+stream
+0.200025 w
+0.8 0.84 0.88 RG
+0.08 0.17 0.31 rg
+52. 782.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 769.8899999999999864 Td
+(Chapter 23: Future Improvements) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 740.8899999999999864 Td
+(1. Persistent Database Backend \(PostgreSQL / Firestore\): Migrate /api/* user accounts, feedback records, and) Tj
+T* (password reset tokens from in-memory / /tmp/hps_store.json storage to a managed database for multi-region) Tj
+T* (durability.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 697.3899999999999864 Td
+(2. ML/WebGPU Portrait Matting: Enhance ImageBackgroundChangerTool optionally with an on-device) Tj
+T* (WebGPU/WASM segmentation model for complex hair strands against textured backgrounds while retaining) Tj
+T* (zero server uploads.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+60. 653.8899999999999864 Td
+(3. E2E CI Pipeline: Wire headless Playwright smoke checks and npm test into GitHub Actions on pull requests) Tj
+T* (alongside automated Netlify previews.) Tj
+ET
+0.08 0.17 0.31 rg
+52. 613.8899999999999864 4. -17. re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.078 0.169 0.314 rg
+64. 600.8899999999999864 Td
+(Chapter 24: Conclusion) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.2 0.255 0.333 rg
+52. 571.8899999999999864 Td
+(HPS Tools successfully combines 22 privacy-first, client-side utilities with a mobile-responsive interface, genuine) Tj
+T* (AI Assistant & Help Desk guidance, Netlify serverless APIs, real forgot-password recovery infrastructure, and) Tj
+T* (verified owner-only administrative controls. Every tool, responsive breakpoint, API route, and security control was) Tj
+T* (inspected, repaired where gaps existed, and verified end-to-end before delivery.) Tj
+ET
+0.8 0.84 0.88 RG
+0.5 w
+52. 799.8899999999999864 m
+543.2799999999999727 799.8899999999999864 l
+S
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.078 0.169 0.314 rg
+52. 807.8899999999999864 Td
+(HPS Tools - Complete 24-Chapter Project & Technical Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+399.2049999999999272 807.8899999999999864 Td
+(harshit.hub | Simple Tools. One Place.) Tj
+ET
+52. 40. m
+543.2799999999999727 40. l
+S
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+52. 26. Td
+(Technical Documentation & Audit Report) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+490.75 26. Td
+(Page 15 of 15) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R ]
+/Count 15
+>>
+endobj
+33 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+34 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+35 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+36 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+37 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+38 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+39 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+40 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+41 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+42 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+43 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+44 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+45 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+46 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 33 0 R
+/F2 34 0 R
+/F3 35 0 R
+/F4 36 0 R
+/F5 37 0 R
+/F6 38 0 R
+/F7 39 0 R
+/F8 40 0 R
+/F9 41 0 R
+/F10 42 0 R
+/F11 43 0 R
+/F12 44 0 R
+/F13 45 0 R
+/F14 46 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+47 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261127191852-00'00')
+>>
+endobj
+48 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 49
+0000000000 65535 f 
+0000096393 00000 n 
+0000098311 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000003753 00000 n 
+0000003890 00000 n 
+0000012306 00000 n 
+0000012443 00000 n 
+0000018653 00000 n 
+0000018791 00000 n 
+0000025505 00000 n 
+0000025644 00000 n 
+0000033372 00000 n 
+0000033511 00000 n 
+0000039547 00000 n 
+0000039686 00000 n 
+0000046348 00000 n 
+0000046487 00000 n 
+0000053030 00000 n 
+0000053169 00000 n 
+0000059623 00000 n 
+0000059762 00000 n 
+0000066611 00000 n 
+0000066750 00000 n 
+0000073746 00000 n 
+0000073885 00000 n 
+0000080483 00000 n 
+0000080622 00000 n 
+0000086440 00000 n 
+0000086579 00000 n 
+0000093724 00000 n 
+0000093863 00000 n 
+0000096546 00000 n 
+0000096672 00000 n 
+0000096803 00000 n 
+0000096937 00000 n 
+0000097075 00000 n 
+0000097199 00000 n 
+0000097328 00000 n 
+0000097460 00000 n 
+0000097596 00000 n 
+0000097724 00000 n 
+0000097851 00000 n 
+0000097980 00000 n 
+0000098113 00000 n 
+0000098215 00000 n 
+0000098564 00000 n 
+0000098650 00000 n 
+trailer
+<<
+/Size 49
+/Root 48 0 R
+/Info 47 0 R
+/ID [ <917C99E99351C0CE3148B5438F47512E> <917C99E99351C0CE3148B5438F47512E> ]
+>>
+startxref
+98754
+%%EOF

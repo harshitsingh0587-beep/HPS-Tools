@@ -48,11 +48,11 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-hps-border bg-hps-surface/90 backdrop-blur-md transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <div 
             onClick={() => onNavigate('/')}
-            className="cursor-pointer"
+            className="cursor-pointer shrink-0"
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && onNavigate('/')}
@@ -62,39 +62,40 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Search Trigger (Desktop) */}
-          <div className="hidden md:flex flex-1 max-w-md mx-4">
+          <div className="hidden lg:flex flex-1 max-w-md mx-4">
             <button
               onClick={() => setSearchOpen(true)}
               className="w-full flex items-center justify-between px-3.5 py-1.5 text-xs text-hps-muted bg-hps-bg rounded-xl border border-hps-border hover:border-hps-primary/50 transition-all cursor-pointer text-left"
               aria-label="Search tools"
             >
-              <div className="flex items-center gap-2">
-                <Icon name="Search" size={15} />
-                <span>Search tools (Calculator, Convert, Passport...)...</span>
+              <div className="flex items-center gap-2 truncate">
+                <Icon name="Search" size={15} className="shrink-0" />
+                <span className="truncate">Search tools (Calculator, Convert, Passport...)...</span>
               </div>
-              <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] bg-hps-surface rounded border border-hps-border font-mono">
+              <kbd className="hidden xl:inline-block px-1.5 py-0.5 text-[10px] bg-hps-surface rounded border border-hps-border font-mono shrink-0">
                 Ctrl K
               </kbd>
             </button>
           </div>
 
           {/* Right Navigation Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setSearchOpen(true)}
-              className="md:hidden p-2 rounded-xl border border-hps-border text-hps-text hover:bg-hps-bg"
+              className="lg:hidden p-2 rounded-xl border border-hps-border text-hps-text hover:bg-hps-bg shrink-0"
               aria-label="Open search"
             >
-              <Icon name="Search" size={18} />
+              <Icon name="Search" size={17} />
             </button>
 
             {/* Feedback Button */}
             <button
               onClick={onOpenFeedback}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-hps-border hover:border-amber-400 hover:bg-hps-bg text-hps-text transition-colors"
+              className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-xl border border-hps-border hover:border-amber-400 hover:bg-hps-bg text-hps-text transition-colors whitespace-nowrap shrink-0"
               title="Give Feedback & Star Rating"
+              aria-label="Feedback"
             >
-              <Icon name="Star" size={14} className="text-amber-500 fill-amber-500" />
+              <Icon name="Star" size={14} className="text-amber-500 fill-amber-500 shrink-0" />
               <span className="hidden sm:inline">Feedback</span>
             </button>
 
@@ -102,10 +103,10 @@ export const Header: React.FC<HeaderProps> = ({
             {currentUser && (
               <button
                 onClick={onOpenWorkspace}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-hps-border hover:border-hps-primary hover:bg-hps-bg text-hps-text transition-colors"
+                className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-xl border border-hps-border hover:border-hps-primary hover:bg-hps-bg text-hps-text transition-colors whitespace-nowrap shrink-0"
                 title="View My Saved Work"
               >
-                <Icon name="FolderHeart" size={14} className="text-hps-primary" />
+                <Icon name="FolderHeart" size={14} className="text-hps-primary shrink-0" />
                 <span className="hidden sm:inline">Saved</span>
                 <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-hps-primary text-white font-bold">
                   {currentUser.savedWork.length}
@@ -117,14 +118,14 @@ export const Header: React.FC<HeaderProps> = ({
             {currentUser?.role === 'admin' && (
               <button
                 onClick={() => onNavigate('/admin')}
-                className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors ${
+                className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
                   currentPath === '/admin'
                     ? 'border-hps-primary bg-hps-primary text-white'
                     : 'border-hps-accent/50 bg-hps-accent/10 text-hps-text hover:bg-hps-accent/20'
                 }`}
                 title="Admin Control Dashboard"
               >
-                <Icon name="Shield" size={14} className="text-hps-accent" />
+                <Icon name="Shield" size={14} className="text-hps-accent shrink-0" />
                 <span>Admin</span>
               </button>
             )}
@@ -133,53 +134,54 @@ export const Header: React.FC<HeaderProps> = ({
             {onOpenAiAssistant && (
               <button
                 onClick={onOpenAiAssistant}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border border-hps-primary/40 bg-hps-primary/10 hover:bg-hps-primary hover:text-white text-hps-primary transition-all shadow-2xs group cursor-pointer"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border border-hps-primary/40 bg-hps-primary/10 hover:bg-hps-primary hover:text-white text-hps-primary transition-all shadow-2xs group cursor-pointer whitespace-nowrap shrink-0"
                 title="HPS AI Assistant — Convert files & fulfill tool tasks"
                 aria-label="Open AI Assistant"
               >
-                <Icon name="Sparkles" size={15} className="text-hps-accent group-hover:text-white transition-colors animate-pulse" />
-                <span className="hidden sm:inline">AI Assistant</span>
+                <Icon name="Sparkles" size={15} className="text-hps-accent group-hover:text-white transition-colors animate-pulse shrink-0" />
+                <span>AI Assistant</span>
               </button>
             )}
 
             {/* Theme Customizer */}
             <button
               onClick={onOpenAppearance}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-hps-border hover:border-hps-accent hover:bg-hps-bg text-hps-text transition-colors"
+              className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-xs font-semibold rounded-xl border border-hps-border hover:border-hps-accent hover:bg-hps-bg text-hps-text transition-colors whitespace-nowrap shrink-0"
               title="Customize Themes & Colors"
               aria-label="Customize Appearance"
             >
-              <Icon name="Palette" size={15} className="text-hps-accent" />
-              <span className="hidden lg:inline">Theme</span>
+              <Icon name="Palette" size={15} className="text-hps-accent shrink-0" />
+              <span className="hidden xl:inline">Theme</span>
             </button>
 
             {/* harshit.hub Sign In / User Profile */}
             <button
               onClick={onOpenAuth}
-              className="flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-xl border border-hps-border bg-hps-bg hover:bg-hps-surface text-hps-text transition-colors shadow-2xs"
+              className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 text-xs font-bold rounded-xl border border-hps-border bg-hps-bg hover:bg-hps-surface text-hps-text transition-colors shadow-2xs whitespace-nowrap shrink-0"
               title={currentUser ? `Signed in as ${currentUser.name}` : 'Sign in to harshit.hub'}
+              aria-label={currentUser ? `Account: ${currentUser.name}` : 'Sign In'}
             >
               {currentUser ? (
                 <>
-                  <span className="w-5 h-5 rounded-full bg-hps-primary text-white text-[10px] flex items-center justify-center font-bold">
+                  <span className="w-5 h-5 rounded-full bg-hps-primary text-white text-[10px] flex items-center justify-center font-bold shrink-0">
                     {currentUser.avatarInitials}
                   </span>
                   <span className="hidden sm:inline truncate max-w-[80px]">{currentUser.name}</span>
                 </>
               ) : (
                 <>
-                  <Icon name="User" size={14} className="text-hps-primary" />
-                  <span>Sign In</span>
+                  <Icon name="User" size={14} className="text-hps-primary shrink-0" />
+                  <span className="hidden sm:inline">Sign In</span>
                 </>
               )}
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl border border-hps-border text-hps-text hover:bg-hps-bg lg:hidden"
+              className="p-2 rounded-xl border border-hps-border text-hps-text hover:bg-hps-bg lg:hidden shrink-0"
               aria-label="Toggle Navigation Menu"
             >
-              <Icon name={mobileMenuOpen ? 'X' : 'Menu'} size={20} />
+              <Icon name={mobileMenuOpen ? 'X' : 'Menu'} size={18} />
             </button>
           </div>
         </div>

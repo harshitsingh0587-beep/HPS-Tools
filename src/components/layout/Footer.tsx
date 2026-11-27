@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="md:col-span-1 space-y-4">
             <Logo size="md" showTagline={true} />
             <p className="text-xs text-hps-muted leading-relaxed">
-              Fast, client-side utilities engineered with zero tracking, high-precision algorithms, and instant conversions. No file uploads to remote servers.
+              Fast utilities engineered with zero tracking. All calculators, converters, and image tools process files locally in your browser; optional accounts, feedback, and AI chat use secure server endpoints.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button

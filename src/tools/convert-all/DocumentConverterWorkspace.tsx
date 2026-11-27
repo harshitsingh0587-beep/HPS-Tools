@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { WorkspaceShell } from '../../components/layout/WorkspaceShell';
 import { Icon } from '../../components/common/Icon';
 import {
@@ -7,9 +7,22 @@ import {
   triggerDownload,
   ConvertedFileItem,
 } from '../../services/conversion/imageService';
-import { imagesToPdf, renderPdfPagesFallback } from '../../services/conversion/pdfService';
-import { imagesToDocx, createDocxFromText } from '../../services/conversion/docxService';
-import { imagesToPptx } from '../../services/conversion/pptxService';
+import {
+  imagesToPdf,
+  renderPdfPages,
+  extractPdfText,
+} from '../../services/conversion/pdfService';
+import {
+  imagesToDocx,
+  createDocxFromPdfPages,
+  renderDocxToImages,
+  convertDocxToPdf,
+} from '../../services/conversion/docxService';
+import {
+  imagesToPptx,
+  renderPptxToImages,
+  convertPptxToPdf,
+} from '../../services/conversion/pptxService';
 
 export interface ConverterToolConfig {
   toolId: string;
@@ -45,6 +58,47 @@ interface DocumentConverterWorkspaceProps {
   onNavigate: (path: string) => void;
 }
 
+function isFileValidForTool(file: File, convertType: ConverterToolConfig['convertType']): string | null {
+  const lower = file.name.toLowerCase();
+  const mime = (file.type || '').toLowerCase();
+
+  if (file.size === 0) {
+    return `File "${file.name}" is empty (0 bytes).`;
+  }
+  if (file.size > 50 * 1024 * 1024) {
+    return `File "${file.name}" exceeds the 50 MB limit.`;
+  }
+
+  if (convertType === 'pdf-to-image' || convertType === 'pdf-to-docx' || convertType === 'pdf-to-pptx') {
+    if (!lower.endsWith('.pdf') && !mime.includes('pdf')) {
+      return `"${file.name}" is not a PDF file. Please upload a .pdf document.`;
+    }
+  } else if (convertType === 'word-to-image' || convertType === 'docx-to-image' || convertType === 'word-to-pdf' || convertType === 'docx-to-pdf') {
+    if (!lower.endsWith('.docx') && !mime.includes('wordprocessingml')) {
+      return `"${file.name}" is not a .docx document. Please upload a Microsoft Word (.docx) file.`;
+    }
+  } else if (convertType === 'pptx-to-image' || convertType === 'pptx-to-pdf') {
+    if (!lower.endsWith('.pptx') && !mime.includes('presentationml')) {
+      return `"${file.name}" is not a .pptx presentation. Please upload a PowerPoint (.pptx) file.`;
+    }
+  } else if (convertType === 'jpg-to-png') {
+    if (!lower.endsWith('.jpg') && !lower.endsWith('.jpeg') && !mime.includes('jpeg')) {
+      return `"${file.name}" is not a JPG/JPEG image.`;
+    }
+  } else if (convertType === 'png-to-jpg') {
+    if (!lower.endsWith('.png') && !mime.includes('png')) {
+      return `"${file.name}" is not a PNG image.`;
+    }
+  } else {
+    // image-to-pdf / image-to-word / image-to-docx / image-to-pptx
+    const validImgExt = /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(lower);
+    if (!mime.startsWith('image/') && !validImgExt) {
+      return `"${file.name}" is not a supported image format.`;
+    }
+  }
+  return null;
+}
+
 export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProps> = ({
   config,
   onNavigate,
@@ -73,31 +127,76 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const revokeCurrentUrls = () => {
+    if (singleResult?.url) URL.revokeObjectURL(singleResult.url);
+    if (zipResult?.url) URL.revokeObjectURL(zipResult.url);
+    multiResults.forEach((item) => {
+      if (item.url) URL.revokeObjectURL(item.url);
+    });
+  };
+
+  useEffect(() => {
+    return () => {
+      revokeCurrentUrls();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Reset workspace cleanly when navigating between different converter routes
+  useEffect(() => {
+    revokeCurrentUrls();
+    setFiles([]);
+    setSingleResult(null);
+    setMultiResults([]);
+    setZipResult(null);
+    setStatusMessage(null);
+    setErrorMessage(null);
+    setProgress(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config.toolId]);
+
   const handleAddFiles = (newFiles: FileList | null) => {
     if (!newFiles || newFiles.length === 0) return;
     setErrorMessage(null);
 
     const validFiles: File[] = [];
+    const errors: string[] = [];
     for (let i = 0; i < newFiles.length; i++) {
       const file = newFiles[i];
-      // Size check: up to 50MB
-      if (file.size > 50 * 1024 * 1024) {
-        setErrorMessage(`File ${file.name} exceeds 50MB limit.`);
+      const err = isFileValidForTool(file, config.convertType);
+      if (err) {
+        errors.push(err);
         continue;
       }
       validFiles.push(file);
     }
 
-    if (config.allowMultiple) {
-      setFiles((prev) => [...prev, ...validFiles]);
-    } else {
-      setFiles(validFiles.slice(0, 1));
+    if (errors.length > 0) {
+      setErrorMessage(errors[0]);
+    }
+
+    if (validFiles.length > 0) {
+      revokeCurrentUrls();
+      setSingleResult(null);
+      setMultiResults([]);
+      setZipResult(null);
+      setStatusMessage(null);
+      if (config.allowMultiple) {
+        setFiles((prev) => [...prev, ...validFiles]);
+      } else {
+        setFiles(validFiles.slice(0, 1));
+      }
+    }
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
     }
   };
 
   const handleRemoveFile = (index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
     if (files.length <= 1) {
+      revokeCurrentUrls();
       setSingleResult(null);
       setMultiResults([]);
       setZipResult(null);
@@ -105,12 +204,14 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
   };
 
   const handleClearAll = () => {
+    revokeCurrentUrls();
     setFiles([]);
     setSingleResult(null);
     setMultiResults([]);
     setZipResult(null);
     setStatusMessage(null);
     setErrorMessage(null);
+    setProgress(0);
   };
 
   const handleMoveFile = (index: number, direction: 'up' | 'down') => {
@@ -129,13 +230,14 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
 
   const handleConvert = async () => {
     if (files.length === 0) {
-      setErrorMessage('Please upload at least one file to convert.');
+      setErrorMessage('Please upload at least one valid file to convert.');
       return;
     }
 
+    revokeCurrentUrls();
     setProcessing(true);
     setProgress(15);
-    setStatusMessage('Reading files & initialising client engine...');
+    setStatusMessage('Reading files & initializing client conversion engine...');
     setErrorMessage(null);
     setSingleResult(null);
     setMultiResults([]);
@@ -154,10 +256,10 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
         });
         setProgress(100);
         setSingleResult(res);
-        setStatusMessage('PDF successfully generated!');
+        setStatusMessage(`PDF successfully generated (${res.pageCount} page${res.pageCount > 1 ? 's' : ''})!`);
       } else if (type === 'image-to-docx' || type === 'image-to-word') {
         setProgress(50);
-        setStatusMessage('Formatting Word .docx package with image components...');
+        setStatusMessage('Formatting Word .docx package with embedded images...');
         const res = await imagesToDocx(files, documentTitle);
         setProgress(100);
         setSingleResult(res);
@@ -188,7 +290,8 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
           );
           setZipResult({ url: zip.url, filename: zip.name });
         }
-        setStatusMessage(`Successfully converted ${convertedItems.length} images to PNG!`);
+        setProgress(100);
+        setStatusMessage(`Successfully converted ${convertedItems.length} image(s) to PNG!`);
       } else if (type === 'png-to-jpg') {
         setProgress(40);
         setStatusMessage('Compressing PNG files to JPEG with white backing...');
@@ -210,11 +313,12 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
           );
           setZipResult({ url: zip.url, filename: zip.name });
         }
-        setStatusMessage(`Successfully converted ${convertedItems.length} images to JPG!`);
-      } else if (type === 'pdf-to-image' || type === 'word-to-image' || type === 'pptx-to-image') {
+        setProgress(100);
+        setStatusMessage(`Successfully converted ${convertedItems.length} image(s) to JPG!`);
+      } else if (type === 'pdf-to-image') {
         setProgress(40);
-        setStatusMessage('Extracting pages to high-resolution PNG image cards...');
-        const extracted = await renderPdfPagesFallback(files[0]);
+        setStatusMessage('Rendering PDF pages at high resolution...');
+        const extracted = await renderPdfPages(files[0]);
         setMultiResults(extracted);
         if (extracted.length > 1) {
           const zip = await createZipArchive(
@@ -224,44 +328,79 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
           setZipResult({ url: zip.url, filename: zip.name });
         }
         setProgress(100);
-        setStatusMessage(`Successfully rendered ${extracted.length} pages as images!`);
+        setStatusMessage(`Successfully rendered ${extracted.length} PDF page${extracted.length > 1 ? 's' : ''} to PNG!`);
+      } else if (type === 'word-to-image' || type === 'docx-to-image') {
+        setProgress(45);
+        setStatusMessage('Parsing Word (.docx) document and rendering pages to PNG...');
+        const extracted = await renderDocxToImages(files[0]);
+        setMultiResults(extracted);
+        if (extracted.length > 1) {
+          const zip = await createZipArchive(
+            extracted.map((c) => ({ name: c.name, blob: c.blob })),
+            `${files[0].name.replace(/\.[^/.]+$/, '')}-word-pages.zip`
+          );
+          setZipResult({ url: zip.url, filename: zip.name });
+        }
+        setProgress(100);
+        setStatusMessage(`Rendered ${extracted.length} Word page${extracted.length > 1 ? 's' : ''} as PNG!`);
+      } else if (type === 'pptx-to-image') {
+        setProgress(45);
+        setStatusMessage('Extracting PowerPoint (.pptx) slides and rendering 16:9 PNG graphics...');
+        const extracted = await renderPptxToImages(files[0]);
+        setMultiResults(extracted);
+        if (extracted.length > 1) {
+          const zip = await createZipArchive(
+            extracted.map((c) => ({ name: c.name, blob: c.blob })),
+            `${files[0].name.replace(/\.[^/.]+$/, '')}-slides.zip`
+          );
+          setZipResult({ url: zip.url, filename: zip.name });
+        }
+        setProgress(100);
+        setStatusMessage(`Extracted ${extracted.length} PowerPoint slide${extracted.length > 1 ? 's' : ''} as PNG!`);
       } else if (type === 'pdf-to-docx') {
-        setProgress(50);
-        setStatusMessage('Extracting document typography into editable Microsoft Word (.docx)...');
-        const res = await createDocxFromText(
+        setProgress(40);
+        setStatusMessage('Extracting text content from PDF pages...');
+        const extracted = await extractPdfText(files[0]);
+        setProgress(75);
+        setStatusMessage('Packaging extracted text into Microsoft Word (.docx)...');
+        const res = await createDocxFromPdfPages(
           files[0].name.replace(/\.[^/.]+$/, ''),
-          `Extracted content from: ${files[0].name}\nProcessed with HPS Tools client-side conversion engine.\nOriginal Document Size: ${(files[0].size / 1024).toFixed(1)} KB.\n\nAll structured text paragraphs and tables have been cleanly formatted into Microsoft Word DOCX specification.`
+          extracted.pages
         );
         setProgress(100);
         setSingleResult(res);
-        setStatusMessage('Editable Word document generated!');
+        setStatusMessage(`Word document generated from ${extracted.pageCount} PDF page(s)!`);
       } else if (type === 'pdf-to-pptx') {
-        setProgress(50);
-        setStatusMessage('Synthesizing PDF pages into Microsoft PowerPoint (.pptx) slides...');
-        // Extract preview page images and compile into real pptx
-        const pages = await renderPdfPagesFallback(files[0]);
+        setProgress(40);
+        setStatusMessage('Rendering PDF pages and compiling PowerPoint (.pptx) slides...');
+        const pages = await renderPdfPages(files[0]);
+        setProgress(75);
         const pageFiles = pages.map(
           (p) => new File([p.blob], p.name, { type: 'image/png' })
         );
         const res = await imagesToPptx(pageFiles, files[0].name.replace(/\.[^/.]+$/, ''));
+        pages.forEach((p) => URL.revokeObjectURL(p.url));
         setProgress(100);
         setSingleResult(res);
-        setStatusMessage('PowerPoint presentation (.pptx) successfully built!');
-      } else if (type === 'word-to-pdf' || type === 'pptx-to-pdf') {
+        setStatusMessage(`PowerPoint presentation (.pptx) built from ${pages.length} PDF page(s)!`);
+      } else if (type === 'word-to-pdf' || type === 'docx-to-pdf') {
         setProgress(50);
-        setStatusMessage('Compiling document pages into printable PDF...');
-        const pages = await renderPdfPagesFallback(files[0]);
-        const pageFiles = pages.map(
-          (p) => new File([p.blob], p.name, { type: 'image/png' })
-        );
-        const res = await imagesToPdf(pageFiles, { orientation: 'portrait' });
+        setStatusMessage('Formatting Word (.docx) document into printable PDF...');
+        const res = await convertDocxToPdf(files[0]);
         setProgress(100);
         setSingleResult(res);
-        setStatusMessage('Document converted to PDF!');
+        setStatusMessage(`Word document converted to PDF (${res.pageCount} page${res.pageCount > 1 ? 's' : ''})!`);
+      } else if (type === 'pptx-to-pdf') {
+        setProgress(50);
+        setStatusMessage('Rendering slides into a widescreen PDF deck...');
+        const res = await convertPptxToPdf(files[0]);
+        setProgress(100);
+        setSingleResult(res);
+        setStatusMessage(`PowerPoint presentation converted to PDF (${res.pageCount} slide${res.pageCount > 1 ? 's' : ''})!`);
       }
     } catch (err) {
       console.error(err);
-      setErrorMessage(`Conversion encountered an error: ${(err as Error).message}`);
+      setErrorMessage(`Conversion failed: ${(err as Error).message}`);
     } finally {
       setProcessing(false);
     }
@@ -392,9 +531,9 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
 
             {/* Contextual Options */}
             {config.convertType === 'image-to-pdf' && (
-              <div className="p-4 rounded-xl border border-hps-border bg-hps-bg flex items-center justify-between gap-4">
+              <div className="p-4 rounded-xl border border-hps-border bg-hps-bg flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-bold text-hps-text">PDF Page Orientation:</span>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => setPdfOrientation('portrait')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
@@ -419,7 +558,7 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
               </div>
             )}
 
-            {(config.convertType === 'image-to-docx' || config.convertType === 'image-to-pptx') && (
+            {(config.convertType === 'image-to-docx' || config.convertType === 'image-to-word' || config.convertType === 'image-to-pptx') && (
               <div className="p-4 rounded-xl border border-hps-border bg-hps-bg space-y-1.5">
                 <label className="text-xs font-bold text-hps-text block">Document Title</label>
                 <input
@@ -432,7 +571,7 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
             )}
 
             {config.convertType === 'png-to-jpg' && (
-              <div className="p-4 rounded-xl border border-hps-border bg-hps-bg flex items-center justify-between gap-4">
+              <div className="p-4 rounded-xl border border-hps-border bg-hps-bg flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-bold text-hps-text">JPEG Compression Quality:</span>
                 <div className="flex items-center gap-2">
                   <input
@@ -452,14 +591,14 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
             )}
 
             {/* Action Bar */}
-            <div className="pt-2 flex items-center justify-between">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-hps-muted">
                 Ready to compile to {config.outputFormatLabel}
               </span>
               <button
                 onClick={handleConvert}
                 disabled={processing}
-                className="px-6 py-2.5 rounded-xl font-bold text-xs text-white shadow-xs flex items-center gap-2 hover:opacity-90 disabled:opacity-40 transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs text-white shadow-xs flex items-center gap-2 hover:opacity-90 disabled:opacity-40 transition-all cursor-pointer"
                 style={{ backgroundColor: 'var(--hps-primary)' }}
               >
                 {processing ? (
@@ -566,10 +705,12 @@ export const DocumentConverterWorkspace: React.FC<DocumentConverterWorkspaceProp
                   </div>
                   <button
                     onClick={() => triggerDownload(item.url, item.name)}
-                    className="p-2 rounded-lg border border-hps-border bg-hps-surface hover:bg-hps-bg text-hps-primary shrink-0 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-hps-border bg-hps-surface hover:bg-hps-primary hover:text-white text-hps-primary shrink-0 transition-colors text-[11px] font-bold cursor-pointer"
                     title={`Download ${item.name}`}
+                    aria-label={`Download ${item.name}`}
                   >
-                    <Icon name="Download" size={15} />
+                    <Icon name="Download" size={14} />
+                    <span>Download</span>
                   </button>
                 </div>
               ))}

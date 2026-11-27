@@ -1,3 +1,5 @@
+import { requestApiJson } from '../auth/authService';
+
 export interface FeedbackItem {
   id: string;
   userName: string;
@@ -11,10 +13,9 @@ export interface FeedbackItem {
 
 const FEEDBACK_STORAGE_KEY = 'hps_user_feedback_list';
 
-const INITIAL_FEEDBACK: FeedbackItem[] = [];
-
 export function getFeedbackList(): FeedbackItem[] {
   try {
+    if (typeof localStorage === 'undefined') return [];
     const raw = localStorage.getItem(FEEDBACK_STORAGE_KEY);
     if (raw) {
       const list: FeedbackItem[] = JSON.parse(raw);
@@ -23,32 +24,41 @@ export function getFeedbackList(): FeedbackItem[] {
   } catch (e) {
     console.error('Failed to load feedback', e);
   }
-  return INITIAL_FEEDBACK;
+  return [];
 }
 
-export function submitFeedback(feedback: Omit<FeedbackItem, 'id' | 'timestamp' | 'status'>): FeedbackItem {
-  const current = getFeedbackList();
-  const newItem: FeedbackItem = {
-    ...feedback,
-    id: 'fb-' + Date.now().toString(36),
-    timestamp: new Date().toISOString(),
-    status: 'new',
-  };
-  const updated = [newItem, ...current];
-  localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(updated));
+export async function submitFeedback(
+  feedback: Omit<FeedbackItem, 'id' | 'timestamp' | 'status'>
+): Promise<{ success: boolean; item?: FeedbackItem; error?: string }> {
+  let res = await requestApiJson<{ success: boolean; feedback: FeedbackItem }>('/api/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(feedback),
+  });
 
-  // Sync to server
-  try {
-    fetch('/api/feedback', {
+  if (res.isHtml || res.status === 404) {
+    res = await requestApiJson<{ success: boolean; feedback: FeedbackItem }>('/.netlify/functions/api/feedback', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newItem),
-    }).catch(() => {});
-  } catch {
-    // Ignore offline errors
+      body: JSON.stringify(feedback),
+    });
   }
 
-  return newItem;
+  if (res.ok && res.data?.feedback) {
+    const item = res.data.feedback;
+    try {
+      const current = getFeedbackList();
+      localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify([item, ...current]));
+    } catch {
+      // Ignore storage quota errors
+    }
+    return { success: true, item };
+  }
+
+  return {
+    success: false,
+    error: res.error || 'Could not submit feedback to the server. Please try again.',
+  };
 }
 
 export function updateFeedbackStatus(id: string, status: 'new' | 'reviewed'): void {

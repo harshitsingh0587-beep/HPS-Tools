@@ -49,7 +49,20 @@ export const PassportPhotoTool: React.FC<PassportPhotoToolProps> = ({ onNavigate
     copies: number;
   } | null>(null);
 
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const prevUploadUrlRef = useRef<string | null>(null);
+  const prevResultUrlRef = useRef<string | null>(null);
+  const prevSheetUrlRef = useRef<{ jpg?: string; pdf?: string }>({});
+
+  useEffect(() => {
+    return () => {
+      if (prevUploadUrlRef.current?.startsWith('blob:')) URL.revokeObjectURL(prevUploadUrlRef.current);
+      if (prevResultUrlRef.current?.startsWith('blob:')) URL.revokeObjectURL(prevResultUrlRef.current);
+      if (prevSheetUrlRef.current.jpg?.startsWith('blob:')) URL.revokeObjectURL(prevSheetUrlRef.current.jpg);
+      if (prevSheetUrlRef.current.pdf?.startsWith('blob:')) URL.revokeObjectURL(prevSheetUrlRef.current.pdf);
+    };
+  }, []);
 
   // Load a demo headshot when first loading if user hasn't selected a file yet
   useEffect(() => {
@@ -106,11 +119,37 @@ export const PassportPhotoTool: React.FC<PassportPhotoToolProps> = ({ onNavigate
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setSelectedFile(file);
+      if (file.size === 0) {
+        setErrorMessage('Selected image is empty (0 bytes). Please choose a valid photo.');
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        setErrorMessage('Image file exceeds 20MB limit. Please choose a smaller photo.');
+        return;
+      }
+      if (file.type && !file.type.startsWith('image/')) {
+        setErrorMessage('Unsupported file type. Please upload a PNG, JPG, or WebP photo.');
+        return;
+      }
+
+      setErrorMessage(null);
       const url = URL.createObjectURL(file);
-      setImagePreviewUrl(url);
-      setRenderedResult(null);
-      setSheetResult(null);
+      const probe = new Image();
+      probe.onload = () => {
+        if (prevUploadUrlRef.current?.startsWith('blob:')) {
+          URL.revokeObjectURL(prevUploadUrlRef.current);
+        }
+        prevUploadUrlRef.current = url;
+        setSelectedFile(file);
+        setImagePreviewUrl(url);
+        setRenderedResult(null);
+        setSheetResult(null);
+      };
+      probe.onerror = () => {
+        URL.revokeObjectURL(url);
+        setErrorMessage('Unable to read image file. Please select a valid JPG, PNG, or WebP photo.');
+      };
+      probe.src = url;
     }
   };
 
@@ -129,15 +168,28 @@ export const PassportPhotoTool: React.FC<PassportPhotoToolProps> = ({ onNavigate
   const updatePassport = useCallback(async () => {
     if (!imagePreviewUrl) return;
     setProcessing(true);
+    setErrorMessage(null);
     try {
       const res = await renderPassportPhoto(imagePreviewUrl, settings);
+      if (prevResultUrlRef.current?.startsWith('blob:') && prevResultUrlRef.current !== res.url) {
+        URL.revokeObjectURL(prevResultUrlRef.current);
+      }
+      prevResultUrlRef.current = res.url;
       setRenderedResult(res);
 
       // Also generate 4x6" printable sheet
       const sheet = await generatePrintableSheet(res.canvas, settings.widthMm, settings.heightMm);
+      if (prevSheetUrlRef.current.jpg?.startsWith('blob:') && prevSheetUrlRef.current.jpg !== sheet.url) {
+        URL.revokeObjectURL(prevSheetUrlRef.current.jpg);
+      }
+      if (prevSheetUrlRef.current.pdf?.startsWith('blob:') && prevSheetUrlRef.current.pdf !== sheet.pdfUrl) {
+        URL.revokeObjectURL(prevSheetUrlRef.current.pdf);
+      }
+      prevSheetUrlRef.current = { jpg: sheet.url, pdf: sheet.pdfUrl };
       setSheetResult(sheet);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      setErrorMessage(err?.message || 'Failed to render biometric passport photo.');
     } finally {
       setProcessing(false);
     }
@@ -177,8 +229,14 @@ export const PassportPhotoTool: React.FC<PassportPhotoToolProps> = ({ onNavigate
       iconName="Camera"
       onNavigate={onNavigate}
     >
-      <div className="space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="space-y-6 sm:space-y-8">
+        {errorMessage && (
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-2">
+            <Icon name="AlertCircle" size={16} className="shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           {/* Controls Panel (5 cols) */}
           <div className="lg:col-span-5 p-6 rounded-2xl border border-hps-border bg-hps-surface shadow-xs space-y-6">
             <div className="flex items-center justify-between pb-2 border-b border-hps-border">
